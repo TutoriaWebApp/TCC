@@ -1,7 +1,7 @@
 \chapter[Desenvolvimento]{Desenvolvimento}
 \label{cap:desenvolvimento}
 
-Este capítulo tem como objetivo relatar o que aconteceu durante a implementação da proposta descrita no Capítulo \ref{cap:metodologia} (Metodologia) e alguns ajustes e atualizações que foram necessárias durante a fase de desenvolvimento.
+Este capítulo tem como objetivo relatar o que aconteceu durante a implementação da proposta descrita no Capítulo \ref{cap:metodologia} (Metodologia), além de reportar alguns ajustes e algumas atualizações que foram necessárias durante a fase de desenvolvimento.
 
 \section[Modificações na Arquitetura]{Modificações na Arquitetura}
 \label{sec:modificacoes-arquitetura}
@@ -11,7 +11,7 @@ Foram efetuadas mudanças na arquitetura do \textit{frontend} descrita na Seçã
 \begin{figure}[H]
     \centering
     \caption{Exposição da URL completa da requisição ao usuário da nova aplicação.} 
-    \includegraphics[width=\textwidth]{figuras/endpointExpostoURL.png}
+    \includegraphics[width=0.9\textwidth]{figuras/endpointExpostoURL.png}
 
 
     Fonte: Autoria própria.
@@ -26,7 +26,7 @@ A Figura \ref{fig:endpointExpostoCorpo} mostra a exposição do corpo da requisi
 \begin{figure}[H]
     \centering
     \caption{Exposição do corpo da requisição ao usuário da nova aplicação.} 
-    \includegraphics[width=0.77\textwidth]{figuras/endpointExpostoCorpo.png}
+    \includegraphics[width=0.9\textwidth]{figuras/endpointExpostoCorpo.png}
 
 
     Fonte: Autoria própria.
@@ -36,7 +36,7 @@ A Figura \ref{fig:endpointExpostoCorpo} mostra a exposição do corpo da requisi
     \label{fig:endpointExpostoCorpo}
 \end{figure}
 
-A Figura \ref{fig:endpointExpostoResposta} mostra a exposição da resposta enviada do \textit{backend} ao \textit{frontend} após a realização da requisição, exibindo tanto o campo quanto o valor enviado.
+A Figura \ref{fig:endpointExpostoResposta} mostra a exposição da resposta enviada do \textit{backend} ao \textit{frontend} após a realização da requisição, exibindo tanto o campo; quanto o valor enviado.
 
 \begin{figure}[H]
     \centering
@@ -53,16 +53,16 @@ A Figura \ref{fig:endpointExpostoResposta} mostra a exposição da resposta envi
 
 Essas exposições representavam um sério risco à segurança da aplicação, uma vez que usuários maliciosos poderiam usar essas informações para prejudicar o \textit{backend} da aplicação, realizando sucessivas requisições \textit{POST} para sobrecarregar o banco de dados ou requisições \textit{PUT} e \textit{PATCH} para alterar registros do banco.
 
-A solução dos autores foi utilizar as \textit{Server Actions} do Next.js. Server Actions são requisições assíncronas que são executadas pelo servidor \cite{nextjs2026}. Essa característica faz com que os \textit{logs} e processamento da requisição sejam realizados inteiramente pelo servidor, retornando apenas o resultado para o cliente (no caso, a página da aplicação).
+A solução dos autores foi utilizar as \textit{Server Actions} do Next.js. Server Actions são requisições assíncronas que são executadas pelo servidor \cite{nextjs2026}. Essa característica faz com que os \textit{logs} e o processamento da requisição sejam realizados inteiramente pelo servidor, retornando apenas o resultado para o cliente (no caso, a página da aplicação).
 
 A arquitetura foi modificada para incluir \textit{Server Actions} intermediárias entre a página e o \textit{backend}. A página não executa uma requisição diretamente para o \textit{backend}, e sim uma \textit{Server Action} que realiza a requisição e retorna seus resultados para a página. Essa mudança resolveu a vulnerabilidade, visto que as informações sensíveis são ocultadas do console, sendo exibido apenas a própria rota da página atual, os dados enviados, mas sem revelar a estrutura do corpo da requisição, e o código de resultado da \textit{Server Action}.
 
-A Figura \ref{fig:ocultacaoURL} mostra a mudança na URL exibida no \textit{console}, em que é exibida a URL da página que está executando a Server Action, e não mais a da requisição.
+A Figura \ref{fig:ocultacaoURL} mostra a mudança na URL exibida no \textit{console}, a qual mostra a URL da página que está executando a \textit{Server Action}, e não mais a da requisição.
 
 \begin{figure}[H]
     \centering
     \caption{Ocultação da URL da requisição ao usuário.} 
-    \includegraphics[width=\textwidth]{figuras/ocultacaoURL.png}
+    \includegraphics[width=0.8\textwidth]{figuras/ocultacaoURL.png}
 
 
     Fonte: Autoria própria.
@@ -72,12 +72,12 @@ A Figura \ref{fig:ocultacaoURL} mostra a mudança na URL exibida no \textit{cons
     \label{fig:ocultacaoURL}
 \end{figure}
 
-A Figura \ref{fig:ocultacaoCorpo} mostra como é exibido o corpo da requisição com o uso das Server Actions. Embora o valor dos dados enviados ainda é exibido, o nomes dos campos é ocultado, sendo substituídos por números.
+A Figura \ref{fig:ocultacaoCorpo} mostra como é exibido o corpo da requisição com o uso das \textit{Server Actions}. Embora o valor dos dados enviados ainda seja exibido, os nomes dos campos são ocultados, sendo substituídos por números.
 
 \begin{figure}[H]
     \centering
     \caption{Ocultação do corpo da requisição ao usuário.} 
-    \includegraphics[width=0.84\textwidth]{figuras/ocultacaoCorpo.png}
+    \includegraphics[width=0.8\textwidth]{figuras/ocultacaoCorpo.png}
 
 
     Fonte: Autoria própria.
@@ -87,12 +87,12 @@ A Figura \ref{fig:ocultacaoCorpo} mostra como é exibido o corpo da requisição
     \label{fig:ocultacaoCorpo}
 \end{figure}
 
-A Figura \ref{fig:ocultaçãoResponse} mostra a mudança na exibição da resposta da requisição, sendo exibido dados da requisição da Server Action, e não mais expondo o que o \textit{backend} enviou.
+A Figura \ref{fig:ocultaçãoResponse} mostra a mudança na exibição da resposta da requisição, sendo apresentados dados da requisição da \textit{Server Action}, e não mais expondo o que o \textit{backend} enviou.
 
 \begin{figure}[H]
     \centering
     \caption{Ocultação do corpo da requisição ao usuário.} 
-    \includegraphics[width=0.84\textwidth]{figuras/ocultaçãoResponse.png}
+    \includegraphics[width=0.8\textwidth]{figuras/ocultaçãoResponse.png}
 
 
     Fonte: Autoria própria.
@@ -107,7 +107,7 @@ Essa mudança na arquitetura causou a criação da pasta \textit{actions} dentro
 \begin{figure}[H]
     \centering
     \caption{Representação Arquitetural Final.} 
-    \includegraphics[width=0.70\textwidth]{figuras/Arquitetura Final.png}
+    \includegraphics[width=0.70\textwidth]{figuras/ArquiteturaFinal.png}
 
 
     Fonte: Autoria própria.
@@ -117,12 +117,12 @@ Essa mudança na arquitetura causou a criação da pasta \textit{actions} dentro
     \label{fig:ArquiteturaFinal}
 \end{figure}
 
-As diferenças entre a arquitetura proposta na Seção \ref{arquitetura} é que a antiga arquitetura centralizava todas as funções de chamada ao \textit{backend} na pasta \textit{services}, e não considerava a utilização de Server Actions para a realização de requisições, além de não considerar a criação de uma pasta para armazenamento dos arquivos de interfaces. O restante permaneceu sem alterações.
+As diferenças entre a arquitetura proposta na Seção \ref{arquitetura} é que a antiga arquitetura centralizava todas as funções de chamada ao \textit{backend} na pasta \textit{services}, e não considerava a utilização de \textit{Server Actions} para a realização de requisições, além de não considerar a criação de uma pasta para armazenamento dos arquivos de interfaces. O restante permaneceu sem alterações.
 
 \section[Desenvolvimento da Aplicação]{Desenvolvimento da Aplicação}
 \label{sec:desenvolvimento}
 
-No decorrer do desenvolvimento, foi utilizado o Trello para aplicar a metodologia Kanban no gerenciamento visual das atividades. Cada US foi dividada em duas frentes de funcionalidades, \textit{backend} e \textit{frontend}, utilizando etiquetas temáticas para sinalizar o avanço de cada frente de trabalho. O quadro possui uma divisão em colunas entre ``MVC'', ``Backlog'', ``Testes'', ``Implementando'', ``Revisão'' e ``Concluído''. Além disso foram adotadas \textit{checklists} nos cartões na coluna ``MVC'' para rastrear o \textit{status} detalhado das implementações, conforme ilustrado na Figura \ref{fig:trello}. 
+No decorrer do desenvolvimento, foi utilizado o Trello para aplicar a metodologia Kanban no gerenciamento visual das atividades. Cada US foi dividida em duas frentes de funcionalidades, \textit{backend} e \textit{frontend}, utilizando etiquetas temáticas para sinalizar o avanço de cada frente de trabalho. O quadro possui uma divisão em colunas entre ``MVC'', ``Backlog'', ``Testes'', ``Implementando'', ``Revisão'' e ``Concluído''. Além disso, foram adotadas \textit{checklists} nos cartões na coluna ``MVC'' para rastrear o \textit{status} detalhado das implementações, conforme ilustrado na Figura \ref{fig:trello}. 
 
 \begin{figure}[H]
     \centering
@@ -136,7 +136,7 @@ No decorrer do desenvolvimento, foi utilizado o Trello para aplicar a metodologi
     \label{fig:trello}
 \end{figure}
 
-Foram realizadas reuniões de 19h até 22h de segunda à sexta no Discord para desenvolvimento em conjunto, sendo utilizado o método Pomodoro a fim de se obter melhor produtividade. O método Pomodoro é fundamentado na estratégia que se apoia em períodos de tempo delimitados, nos quais se concentra a atenção na realização de uma determinada atividade, intercalados por intervalos de descanso \cite{rodrigues2023focus}. 
+Foram realizadas reuniões de 19h até 22h, de segunda à sexta, no Discord, para desenvolvimento em conjunto, sendo utilizado o método Pomodoro a fim de se obter melhor produtividade. O método Pomodoro é fundamentado na estratégia que se apoia em períodos de tempo delimitados, nos quais se concentra a atenção na realização de uma determinada atividade, intercalados por intervalos de descanso \cite{rodrigues2023focus}. 
 
 % Os períodos de tempo foram definidos em 40 minutos de desenvolvimento e 20 minutos de descanso, sendo considerados ideais baseado em experiências empíricas pelos autores. Considerando o horário de início e término das reuniões, o tempo de desenvolvimento foi de 2 horas por reunião.
 
@@ -153,15 +153,15 @@ O quadro do Trello do trabalho exige criação de conta para ser visualizado, po
 \subsection[US01: \textit{Login}]{US01: \textit{Login}}
 \label{sec:us01}
 
-A estimativa inicial para o desenvolvimento da US01 era na Semana 1, em conjunto com a US02. Tanto o \textit{backend} quanto o \textit{frontend} foram em sua grande parte desenvolvidos nesse prazo, com refatorações sendo realizadas posteriormente para inclusão de responsividade para dispositivos móveis, uso de \textit{Server Actions}, inclusão de um \textit{banner} informativo sobre o uso de \textit{cookies} na aplicação, em conformidade com a Lei Geral de Proteção de Dados (LGPD) e para mudança no formulário para utilização das bibliotecas React Hook Form e Zod.
+A estimativa inicial para o desenvolvimento da US01 era na Semana 1, em conjunto com a US02. Tanto o \textit{backend}; quanto o \textit{frontend} foram em sua grande parte desenvolvidos nesse prazo, com refatorações sendo realizadas posteriormente para inclusão de responsividade para dispositivos móveis; uso de \textit{Server Actions}; inclusão de um \textit{banner} informativo sobre o uso de \textit{cookies} na aplicação, em conformidade com a Lei Geral de Proteção de Dados (LGPD), e para mudança no formulário para utilização das bibliotecas \textit{React Hook Form} e \textit{Zod}.
 
-No \textit{backend} a autenticação se utiliza de uma classe abstrata do modelo de Usuário do DRF, adaptada e customizada para as regras de negócios da aplicação. O modelo ``UsuarioModel'' estende as classes ``AbstractBaseUser'' e ``PermissionMixin'', além de criar um ``UsuarioManager'' que o DRF utiliza para definir regras de criação, atualização deste Usuário base e também para o ``superuser''. Desta forma foi possível aproveitar funções já implementadas no \textit{framework}, como criptografia de senha, registro de \textit{login} e autenticação via JWT, utilizando o pacote do DRF chamado ``djangorestframework-simplejwt''.
+No \textit{backend}, a autenticação utiliza-se de uma classe abstrata do modelo de Usuário do DRF, adaptada e customizada para as regras de negócios da aplicação. O modelo ``UsuarioModel'' estende as classes ``AbstractBaseUser'' e ``PermissionMixin'', além de criar um ``UsuarioManager'', que o DRF utiliza para definir regras de criação, atualização deste Usuário base e também para o ``superuser''. Desta forma, foi possível aproveitar funções já implementadas no \textit{framework}, como criptografia de senha, registro de \textit{login} e autenticação via JWT, utilizando o pacote do DRF chamado ``djangorestframework-simplejwt''.
 
 A partir de página de \textit{Login} foi implementada uma otimização na forma de renderização das telas utilizando-se \textit{Server Components} e \textit{Client Components}. \textit{Server Components} são componentes de UI renderizados no servidor e enviados ao cliente (navegador) \cite{nextjs2026components}. \textit{Client Components} são componentes de UI renderizados no cliente, sendo recomendados quando se deseja interatividade com o usuário \cite{nextjs2026components}.
 
 Utilizar \textit{Server Components} resulta em benefícios para o usuário, pois reduz o tempo de carregamento da página ao enviar \textit{HyperText Markup Language} (HTML) estático para o cliente, evitando o envio de código JavaScript para a renderização de componentes visuais. A estratégia utilizada pelos autores foi colocar o máximo possível de elementos de UI como \textit{Server Components}, deixando apenas partes interativas como \textit{Client Components}. No \textit{login}, a maior parte da página é \textit{Server Component}, sendo apenas o formulário de \textit{login} um \textit{Client Component}.
 
-Conforme mencionado anteriormente, foi realizada a responsividade para dispositivos móveis nesta e nas demais telas e componentes visuais da aplicação, a fim de se adequar o \textit{layout} das páginas da aplicação para diferentes tamanhos de tela. A Figura \ref{fig:loginMobileTablet} mostra a versão \textit{mobile} e \textit{tablet} da página de \textit{login}.
+Conforme mencionado anteriormente, foi realizada a responsividade para dispositivos móveis nesta e nas demais telas e componentes visuais da aplicação, a fim de se adequar o \textit{layout} das páginas da aplicação aos diferentes tamanhos de tela. A Figura \ref{fig:loginMobileTablet} mostra a versão \textit{mobile} e \textit{tablet} da página de \textit{login}.
 
 \begin{figure}[H]
     \centering
@@ -189,13 +189,13 @@ A Figura \ref{fig:loginDesktop} mostra a página quando aberta em um \textit{des
     \label{fig:loginDesktop}
 \end{figure}
 
-Atendendo ao RNF 02 descrito na Seção \ref{requisitosNaoFuncionais}, foi feita a validação dos campos assim que o usuário começa a preenchê-los. Isso ocorre em todos os outros formulários da aplicação. Na página de \textit{login} especificamente, caso o usuário informe um e-mail com formato inválido, o formulário exibe a mensagem de erro ``E-mail inválido''. Se o usuário informa o e-mail e tenta realizar \textit{login} sem informar a senha, a mensagem ``A senha é obrigatória'' é apresentada. Caso o usuário tente fazer \textit{login} com e-mail ou senha errados, é exibida a mensagem ``Credenciais inválidas'', não sendo informado qual dos campos está incorreto por razões de segurança. Como exemplo, a mensagem de erro para e-mail inválido pode ser observada na Figura \ref{fig:loginErroEmail}.
+Atendendo ao RNF 02, descrito na Seção \ref{requisitosNaoFuncionais}, foi feita a validação dos campos assim que o usuário começa a preenchê-los. Isso ocorre em todos os outros formulários da aplicação. Na página de \textit{login} especificamente, caso o usuário informe um \textit{e-mail} com formato inválido, o formulário exibe a mensagem de erro ``\textit{E-mail} inválido''. Se o usuário informa o \textit{e-mail} e tenta realizar \textit{login} sem informar a senha, a mensagem ``A senha é obrigatória'' é apresentada. Caso o usuário tente fazer \textit{login} com \textit{e-mail} ou senha errados, é exibida a mensagem ``Credenciais inválidas'', não sendo informado qual dos campos está incorreto por razões de segurança. Como exemplo, a mensagem de erro para \textit{e-mail} inválido pode ser observada na Figura \ref{fig:loginErroEmail}.
 
 A aplicação utiliza \textit{cookies} de autenticação em sua navegação. De acordo com \citeonline{ANPDcookies}, a LGPD considera esses \textit{cookies} como necessários,  não exigindo consentimento prévio do usuário e devendo a aplicação apenas informar o usuário sobre a existência e finalidade deles. Para atender esse requisito, é exibido um \textit{banner} informativo na primeira vez que a aplicação é acessada. O \textit{banner} só é removido da tela quando o botão de declaração de ciência é clicado. O \textit{banner} pode ser observado na Figura \ref{fig:loginBanner}.
 
 \begin{figure}[H]
     \centering
-    \caption{Mensagem de erro para e-mail inválido.} 
+    \caption{Mensagem de erro para \textit{e-mail} inválido.} 
     \includegraphics[width=\textwidth]{figuras/loginErroEmail.png}
 
     Fonte: Autoria própria.
@@ -219,13 +219,13 @@ A aplicação utiliza \textit{cookies} de autenticação em sua navegação. De 
 \end{figure}
 
 
-Caso o usuário informe credenciais corretas e faça a requisição, o \textit{backend} recebe os dados e realiza duas verificações: se o e-mail está registrado no banco de dados e se a senha enviada, quando criptografada, coincide com a senha criptografada armazenada com o do registro do e-mail. 
+Caso o usuário informe credenciais corretas e faça a requisição, o \textit{backend} recebe os dados e realiza duas verificações: se o \textit{e-mail} está registrado no banco de dados e se a senha enviada, quando criptografada, coincide com a senha criptografada armazenada com o do registro do \textit{e-mail}. 
 
 Caso verdadeiro, o \textit{backend} envia os dois \textit{tokens} que são salvos como \textit{cookies} no navegador: um \textit{token} de acesso (\textit{access\_token}), com duração de 20 minutos, e um \textit{token} de renovação (\textit{refresh\_token}), usado para renovar o \textit{token} de acesso, com duração de 2 horas, atendendo ao RNF 05 e ao RNF 06. Dessa maneira, caso o usuário navegue para uma página que exija autenticação ou realize uma requisição, caso o \textit{token} de acesso esteja expirado, o \textit{token} de renovação é usado na operação, que prossegue normalmente.
 
 Caso o \textit{token} de renovação também esteja expirado, o usuário é redirecionado para a página de \textit{login}, mas com uma \textit{modal} informando-o que sua sessão expirou, orientando-o a realizar a conexão na aplicação novamente. A \textit{modal} pode ser observada na Figura \ref{fig:modalTokenExpirado}.
 
-O armazenamento dos \textit{tokens} como \textit{cookies}, utilizando o método de \textit{Cookies HttpOnly}, em que o próprio navegador do usuário lê o cabeçalho enviado pelo \textit{backend} e guarda o \textit{cookie} de forma automática e segura, foi a única dificuldade notável no desenvolvimento do \textit{frontend} e \textit{backend}, visto que os autores até então desconheciam como isso era realizado, sendo essa dúvida solucionada através de pesquisas sobre o assunto na Internet.
+O armazenamento dos \textit{tokens} como \textit{cookies}, utilizando o método de \textit{Cookies HttpOnly}, em que o próprio navegador do usuário lê o cabeçalho enviado pelo \textit{backend} e guarda o \textit{cookie} de forma automática e segura, foi a única dificuldade notável no desenvolvimento do \textit{frontend} e \textit{backend}, visto que os autores, até então, desconheciam como isso era realizado. Essa dúvida solucionada através de pesquisas sobre o assunto na Internet.
 
 \begin{figure}[H]
     \centering
@@ -242,12 +242,12 @@ O armazenamento dos \textit{tokens} como \textit{cookies}, utilizando o método 
 \subsection[US20: {Criar Conta}]{US20: Criar Conta}
 \label{sec:us20}
 
-Uma funcionalidade que está relacionada ao \textit{login} e que não havia sido listada na Seção \ref{historias-usuario} é o cadastro de contas, se tornando assim a US20.
+Uma funcionalidade, que está relacionada ao \textit{login}, e que não havia sido listada na Seção \ref{historias-usuario} é o cadastro de contas, tornando-se assim a US20.
 Por não possuir uma estimativa prévia no planejamento inicial, seu desenvolvimento ocorreu de maneira incremental.
 O \textit{backend} teve seu \textit{endpoint} base estruturado e passou por refatorações arquiteturais e expansões em etapas durante o desenvolvimento deste trabalho.
 O \textit{frontend}, por sua vez, foi desenvolvido de forma intercalada, sendo conduzido em paralelo a outras entregas do sistema.
 
-A página possui duas etapas, sendo a primeira o cadastro de informações comuns à aprendiz e tutores, como foto de perfil, e-mail e senha, e a segunda exclusivamente para cadastro de dados para o perfil como tutor. Caso os dados da segunda etapa também sejam preenchidos, o usuário já é registrado como um tutor assim que o processo é concluído. A primeira etapa pode ser observada na Figura \ref{fig:criarConta1}, que exibe os campos de preenchimento obrigatório da primeira etapa.
+A página possui duas etapas, sendo a primeira o cadastro de informações comuns ao aprendiz e aos tutores, como foto de perfil, \textit{e-mail} e senha, e a segunda exclusivamente para cadastro de dados para o perfil como tutor. Caso os dados da segunda etapa também sejam preenchidos, o usuário já é registrado como um tutor assim que o processo é concluído. A primeira etapa pode ser observada na Figura \ref{fig:criarConta1}, que exibe os campos de preenchimento obrigatório da primeira etapa.
 
 \begin{figure}[H]
     \centering
@@ -277,12 +277,12 @@ A segunda etapa pode ser parcialmente observada na Figura \ref{fig:criarConta2},
     \label{fig:criarConta2}
 \end{figure}
 
-No preenchimento de dados de tutor, foi implementada a regra de negócio do usuário obrigatoriamente ter que preencher uma área e especialidade de conhecimento, além de uma disponibilidade, devendo ter ao menos uma área e especialidade e uma disponibilidade para se tornar um tutor. A seleção de disponibilidade apresenta os dias da semana e intervalos de tempo de uma hora, abrangendo os horários de um dia inteiro. Tudo isso é feito através de \textit{modais}. A modal de cadastro de área e especialidade pode ser observada na Figura \ref{fig:modalArea}, que mostra a seleção de uma área e especialidade, enquanto que a modal de disponibilidade pode ser observada na Figura \ref{fig:modalAgenda}, que mostra a seleção de um dia e um horário.
+No preenchimento de dados de tutor, foi implementada a regra de negócio do usuário obrigatoriamente ter que preencher uma área e especialidade de conhecimento, além de uma disponibilidade, devendo ter ao menos uma área e especialidade e uma disponibilidade para se tornar um tutor. A seleção de disponibilidade apresenta os dias da semana e intervalos de tempo de uma hora, abrangendo os horários de um dia inteiro. Tudo isso é feito através de \textit{modais}. A modal de cadastro de área e especialidade pode ser observada na Figura \ref{fig:modalArea}, que mostra a seleção de uma área e especialidade; enquanto que a modal de disponibilidade pode ser observada na Figura \ref{fig:modalAgenda}, mostrando a seleção de um dia e um horário.
 
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} de cadastro de área e especialidade.} 
-    \includegraphics[height=0.40\textheight, keepaspectratio]{figuras/modalArea.png}
+    \includegraphics[width=0.6\textwidth, keepaspectratio]{figuras/modalArea.png}
 
 
     Fonte: Autoria própria.
@@ -295,7 +295,7 @@ No preenchimento de dados de tutor, foi implementada a regra de negócio do usu�
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} de cadastro de disponibilidade.} 
-    \includegraphics[height=0.40\textheight, keepaspectratio]{figuras/modalAgenda.png}
+    \includegraphics[width=0.6\textwidth, keepaspectratio]{figuras/modalAgenda.png}
 
 
     Fonte: Autoria própria.
@@ -318,11 +318,11 @@ Dois campos obrigatórios para preenchimento são Estado e Cidade. Para se obter
 Durante o desenvolvimento dessa US, os autores tiveram a ideia de adicionar um campo denominado ``Sobre mim'', cuja finalidade é permitir que o usuário insira um texto descritivo sobre si mesmo, que é exibido em sua página de perfil. Para que isso fosse possível, o atributo ``sobremim'' foi adicionado na tabela ``USUARIO'' no banco de dados, com limite de até 500 caracteres.
 
 O desenvolvimento do \textit{backend} enfrentou desafios técnicos relevantes. Inicialmente, o uso do \textit{framework} Django exigiu adaptações arquiteturais, visto que seu comportamento padrão atribui identificadores numéricos automáticos a todas as entidades.
-Além disso, a adoção da classe abstrata de usuário (\textit{AbstractUser}) demandou cuidado extra para assegurar a manutenção e compatibilidade dos atributos e relacionamentos nativos do DRF.
+Além disso, a adoção da classe abstrata de usuário (\textit{AbstractUser}) demandou cuidado extra para assegurar a manutenção e a compatibilidade dos atributos e relacionamentos nativos do DRF.
 
-No que tange à infraestrutura, a conteinerização via Docker revelou conflitos estruturais entre a modelagem de dados planejada para o MySQL e as tabelas geradas de forma automatizada pelas migrações do ORM do Django. Por fim observou-se um problema de sincronismo durante a inicialização dos contêineres: o tempo necessário para o MySQL ficar pronto para aceitar conexões causava falhas na inicialização da aplicação, que tentava se comunicar com uma porta de banco de dados ainda indisponível. Isso foi resolvido com um \textit{script} que verifica se o MySQL já esta sendo executado na porta de rede declarada.
+No que tange à infraestrutura, a conteinerização via Docker revelou conflitos estruturais entre a modelagem de dados planejada para o MySQL e as tabelas geradas de forma automatizada pelas migrações do ORM do Django. Por fim, observou-se um problema de sincronismo durante a inicialização dos contêineres: o tempo necessário para o MySQL ficar pronto para aceitar conexões causava falhas na inicialização da aplicação, que tentava se comunicar com uma porta de banco de dados ainda indisponível. Isso foi resolvido com um \textit{script} que verifica se o MySQL já está sendo executado na porta de rede declarada.
 
-Outra alteração arquitetural significativa ocorreu no gerenciamento de arquivos. A concepção original estipulava a alocação das imagens em serviços externos, mantendo-se apenas a URL de acesso na base de dados relacional. Visando maior centralização, essa estratégia foi substituída pela adoção de um \textit{data lake} referenciado diretamente pelo \textit{backend}, estruturado de modo a utilizar o endereço de e-mail do usuário como identificador único para o armazenamento de foto de perfil.
+Outra alteração arquitetural significativa ocorreu no gerenciamento de arquivos. A concepção original estipulava a alocação das imagens em serviços externos, mantendo-se apenas a URL de acesso na base de dados relacional. Visando maior centralização, essa estratégia foi substituída pela adoção de um \textit{data lake} referenciado diretamente pelo \textit{backend}, estruturado de modo a utilizar o endereço de \textit{e-mail} do usuário como identificador único para o armazenamento de foto de perfil.
 
 O desenvolvimento do \textit{frontend} passou por dois grandes problemas. O primeiro deles foi a falta de componentes reutilizáveis. Muitos elementos visuais que compõem a página não haviam sido criados até então, como \textit{modais}, sendo apenas possível aproveitar o conjunto de \textit{label} e \textit{input}, que já haviam sido criados na US01.
 
@@ -330,14 +330,14 @@ O segundo problema é a complexidade da página. Embora simples visualmente, ela
 
 \subsection[US02: Recuperar Senha]{US02: Recuperar Senha}
 
-A estimativa inicial para o desenvolvimento da US02 era na Semana 1, em conjunto com a US01. O \textit{backend} e o \textit{frontend} da página foram implementados neste prazo, sendo a integração da aplicação e uma refatoração para utilização das bibliotecas React Hook Form e Zod no formulário, realizados posteriormente.
+A estimativa inicial para o desenvolvimento da US02 era na Semana 1, em conjunto com a US01. O \textit{backend} e o \textit{frontend} da página foram implementados neste prazo, sendo a integração da aplicação e uma refatoração para utilização das bibliotecas \textit{React Hook Form} e \textit{Zod} no formulário, realizados posteriormente.
 
-A página pode ser observada na Figura \ref{fig:telaRecuperarSenha}, que exibe o campo de preenchimento de e-mail e um botão para realização do pedido de recuperação de senha.
+A página pode ser observada na Figura \ref{fig:telaRecuperarSenha}, que exibe o campo de preenchimento de \textit{e-mail} e um botão para realização do pedido de recuperação de senha.
 
 \begin{figure}[H]
     \centering
     \caption{Página de recuperação de senha.} 
-    \includegraphics[width=0.7\textheight, keepaspectratio]{figuras/telaRecuperarSenha.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/telaRecuperarSenha.png}
 
 
     Fonte: Autoria própria.
@@ -347,12 +347,12 @@ A página pode ser observada na Figura \ref{fig:telaRecuperarSenha}, que exibe o
     \label{fig:telaRecuperarSenha}
 \end{figure}
 
-Independente do e-mail de fato estar registrado como pertencente a um usuário, ocorre um redirecionamento para a página de \textit{login}. No caso do registo de fato existir, um e-mail é enviado pelo \textit{backend}, contendo um \textit{link} que, quando clicado, leva para a página de alteração de senha. O e-mail enviado pode ser observado na Figura \ref{fig:emailRecuperacaoSenha}, que exibe o padrão de formato enviado.
+Independente do \textit{e-mail} de fato estar registrado como pertencente a um usuário, ocorre um redirecionamento para a página de \textit{login}. No caso do registo de fato existir, um \textit{e-mail} é enviado pelo \textit{backend}, contendo um \textit{link} que, quando clicado, leva para a página de alteração de senha. O \textit{e-mail} enviado pode ser observado na Figura \ref{fig:emailRecuperacaoSenha}, que exibe o padrão de formato enviado.
 
 \begin{figure}[H]
     \centering
     \caption{Página de recuperação de senha.} 
-    \includegraphics[width=0.7\textheight, keepaspectratio]{figuras/emailRecuperacaoSenha.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/emailRecuperacaoSenha.png}
 
 
     Fonte: Autoria própria.
@@ -367,7 +367,7 @@ Atendendo ao CA04 da US, uma notificação é exibida ao usuário após realizar
 \begin{figure}[H]
     \centering
     \caption{Notificação de sucesso após redirecionamento para \textit{login}.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/telaRecuperarSenhaSucesso.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/telaRecuperarSenhaSucesso.png}
 
 
     Fonte: Autoria própria.
@@ -382,7 +382,7 @@ Caso ocorra um erro na solicitação, é exibida uma notificação de erro com a
 \begin{figure}[H]
     \centering
     \caption{Notificação de erro na tentativa de solicitação.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/telaRecuperarSenhaErro.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/telaRecuperarSenhaErro.png}
 
 
     Fonte: Autoria própria.
@@ -394,28 +394,28 @@ Caso ocorra um erro na solicitação, é exibida uma notificação de erro com a
 
 No desenvolvimento do \textit{backend}, um dos desafios encontrados foi garantir que o \textit{token} de recuperação de senha fosse de uso único. Após pesquisas na documentação do \textit{framework}, constatou-se que a função \textit{default\_token\_generator} utiliza o campo \textit{last\_update} como um dos parâmetros para a geração de seu \textit{hash}. Consequentemente, ao validar a requisição, a aplicação força a atualização desse campo, o que altera os parâmetros base da criptografia e invalida automaticamente o \textit{token} recém-utilizado, impedindo acessos subsequentes.
 
-Outro obstáculo enfrentado no desenvolvimento foi a seleção de um serviço de envio de e-mails gratuito que atendesse ao CA03 da US02. Após pesquisa por soluções viáveis, a plataforma Brevo foi adotada para viabilizar essa comunicação sem gerar custos ao projeto.
+Outro obstáculo enfrentado no desenvolvimento foi a seleção de um serviço de envio de \textit{e-mails} gratuito que atendesse ao CA03 da US02. Após pesquisa por soluções viáveis, a plataforma Brevo foi adotada para viabilizar essa comunicação sem gerar custos ao projeto.
 
-Não houve nenhuma dificuldade no desenvolvimento do \textit{frontend}.
+Não houve dificuldade alguma no desenvolvimento do \textit{frontend}.
 
 \subsection[US03: Alterar Senha]{US03: Alterar Senha}
 \label{sec:US03}
 
 A estimativa inicial para o desenvolvimento da US03 era na Semana 2.
-O \textit{backend} e \textit{frontend} foram desenvolvidos neste prazo, com uma refatoração para uso do React Hook Form e Zod e a integração com o \textit{backend} sendo feitas posteriormente.
+O \textit{backend} e \textit{frontend} foram desenvolvidos neste prazo, com uma refatoração para uso do \textit{React Hook Form} e \textit{Zod} e a integração com o \textit{backend} sendo feitas posteriormente.
 
-A página de alteração de senha é uma página com rotas dinâmicas, recebendo dois parâmetros em sua URL: o UID (\textit{User ID}), que é um número identificador do registro do usuário no banco, mas transfigurado, e um \textit{token}, ambos provenientes do \textit{link} enviado por e-mail após o pedido de recuperação de senha ser feito.
+A página de alteração de senha é uma página com rotas dinâmicas, recebendo dois parâmetros em sua URL: o UID (\textit{User ID}), que é um número identificador do registro do usuário no banco, mas transfigurado, e um \textit{token}, ambos provenientes do \textit{link} enviado por \textit{e-mail} após o pedido de recuperação de senha ser feito.
 
-Devido à forma com que rotas dinâmicas são feitas no Next.js, onde apenas é informado a quantidade e nome dos parâmetros com compõem a URL, a página pode ser acessada colocando dois valores quaisquer na URL. Entretanto, o \textit{backend} valida o UID e o \textit{token} na requisição de alteração de senha. Caso algum deles seja inválido, é retornada uma mensagem de erro, que é exibida por uma \textit{Snackbar} na tela.
+Devido à forma com que rotas dinâmicas são feitas no Next.js, onde apenas são informados a quantidade e o nome dos parâmetros com compõem a URL, a página pode ser acessada colocando dois valores quaisquer na URL. Entretanto, o \textit{backend} valida o UID e o \textit{token} na requisição de alteração de senha. Caso algum deles seja inválido, é retornada uma mensagem de erro, que é exibida por uma \textit{Snackbar} na tela.
 
-A página em si consiste de um formulário de dois campos, onde a nova senha deve ser inserida duas vezes. A senha deve atender aos critérios de possuir mais de 10 caracteres, possuir um número e possuir um caractere especial. Essas exigências possuem a finalidade de fazer o usuário criar uma senha mais complexa, de forma a evitar ataques maliciosos à sua conta. Os critérios são usados tanto na alteração quanto na criação da senha na página de criação de conta. São exibidas mensagens de erro em casos de senhas inválidas ou desiguais.
+A página em si consiste de um formulário de dois campos, onde a nova senha deve ser inserida duas vezes. A senha deve atender aos critérios de possuir mais de 10 caracteres; possuir um número, e possuir um caractere especial. Essas exigências possuem a finalidade de fazer o usuário criar uma senha mais complexa, de forma a evitar ataques maliciosos à sua conta. Os critérios são usados tanto na alteração; quanto na criação da senha na página de criação de conta. São exibidas mensagens de erro em casos de senhas inválidas ou desiguais.
 
-Caso a requisição seja bem-sucedida, é exibida uma notificação informativa para o usuário e é feito um redirecionamento para a tela de \textit{login}. A página pode ser observada na Figura \ref{fig:paginaRedefinicaoSenha}, em que é exibido o campo de preenchimento da nova senha e da repetição da mesma para confirmação, além do botão para realizar a redefinição.
+Caso a requisição seja bem-sucedida, é exibida uma notificação informativa para o usuário, sendo feito um redirecionamento para a tela de \textit{login}. A página pode ser observada na Figura \ref{fig:paginaRedefinicaoSenha}, na qual é exibido o campo de preenchimento da nova senha e da repetição da mesma para confirmação, além do botão para realizar a redefinição.
 
 \begin{figure}[H]
     \centering
     \caption{Página de alteração de senha} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/paginaRedefinicaoSenha.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/paginaRedefinicaoSenha.png}
 
 
     Fonte: Autoria própria.
@@ -430,7 +430,7 @@ Durante o desenvolvimento da US04, os autores pensaram em ser uma boa ideia se u
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} de alteração de senha.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/modalAlteracaoSenha.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/modalAlteracaoSenha.png}
 
 
     Fonte: Autoria própria.
@@ -440,7 +440,7 @@ Durante o desenvolvimento da US04, os autores pensaram em ser uma boa ideia se u
     \label{fig:modalAlteracaoSenha}
 \end{figure}
 
-Não houveram dificuldades no desenvolvimento do \textit{backend} e \textit{frontend} dessa US.
+Não ocorreram dificuldades no desenvolvimento do \textit{backend} e \textit{frontend} dessa US.
 
 \subsection[US04: Alterar Informações]{US04: Alterar Informações}
 \label{sec:us04}
@@ -449,14 +449,14 @@ A estimativa inicial para o desenvolvimento dessa US era na Semana 2, juntamente
 
 O atraso para o começo do desenvolvimento do \textit{backend} foi ocasionada pela mudança arquitetural do perfil de usuário descrita na Seção \ref{sec:us20}.
 
-O atraso do \textit{frontend} se deve em grande parte por refatorações em páginas anteriores a fins de otimização e a implementação da página de criação de conta, que se tornou mais prioritária. Esta US também exigiu a criação de duas páginas: a página de perfil e a página de edição de perfil. Uma vez que a página de perfil estava finalizada, grande parte do código pode ser aproveitado para o desenvolvimento da segunda página, acelerando sua finalização. 
+O atraso do \textit{frontend} deve-se em grande parte por refatorações em páginas anteriores a fins de otimização e a implementação da página de criação de conta, que se tornou mais prioritária. Esta US também exigiu a criação de duas páginas: a página de perfil e a página de edição de perfil. Uma vez que a página de perfil estava finalizada, grande parte do código pode ser aproveitado para o desenvolvimento da segunda página, acelerando sua finalização. 
 
-A página de perfil pode ser parcialmente vista na Figura \ref{fig:telaPerfil1}, que exibe as informações de perfil de um usuário: foto, nome, nota de avaliação. Como o usuário em questão é um tutor, são exibidas também as áreas de conhecimento que pode fornecer sessões de tutoria, bem como suas especialidades.
+A página de perfil pode ser parcialmente vista na Figura \ref{fig:telaPerfil1}, que exibe as informações de perfil de um usuário: foto, nome, nota de avaliação. Como o usuário em questão é um tutor, são exibidas também as áreas de conhecimento que podem fornecer sessões de tutoria, bem como suas especialidades.
 
 \begin{figure}[H]
     \centering
     \caption{Informações do perfil de usuário na página de perfil.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/telaPerfil1.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/telaPerfil1.png}
 
 
     Fonte: Autoria própria.
@@ -466,12 +466,12 @@ A página de perfil pode ser parcialmente vista na Figura \ref{fig:telaPerfil1},
     \label{fig:telaPerfil1}
 \end{figure}
 
-O resto da página de perfil pode ser observada na Figura \ref{fig:telaEditarPerfil2}, que exibe as disponibilidades, lembrando que o usuário em questão é um tutor, e também a área de avaliações, em que são exibidas as avaliações feitas sobre o usuário como aprendiz e como tutor.
+Os demais elementos da página de perfil podem ser observados na Figura \ref{fig:telaEditarPerfil2}, que exibe as disponibilidades, lembrando que o usuário em questão é um tutor, e também a área de avaliações, em que são exibidas as avaliações feitas sobre o usuário como aprendiz e como tutor.
 
 \begin{figure}[H]
     \centering
     \caption{Disponibilidades e área de avaliações na página de perfil.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/telaPerfil2.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/telaPerfil2.png}
 
 
     Fonte: Autoria própria.
@@ -486,7 +486,7 @@ A página de edição de perfil pode ser parcialmente observada na Figura \ref{f
 \begin{figure}[H]
     \centering
     \caption{Componente de \textit{upload} de foto na página de edição de perfil.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/telaEditarPerfil1.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/telaEditarPerfil1.png}
 
 
     Fonte: Autoria própria.
@@ -501,7 +501,7 @@ A Figura \ref{fig:telaEditarPerfil2} apresenta mais uma parte da página, com os
 \begin{figure}[H]
     \centering
     \caption{Campos de edição de informações e botão ``Alterar Senha'' na página de edição de perfil.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/telaEditarPerfil2.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/telaEditarPerfil2.png}
 
 
     Fonte: Autoria própria.
@@ -515,11 +515,11 @@ Antes da página ser apresentada ao usuário, é feita uma requisição ao \text
 
 A página apresenta os campos preenchidos com os dados retornados pelo \textit{backend}, permitindo a alteração dos mesmos. Novamente, as APIs do IBGE são utilizadas para seleção de cidade e estado.
 
-Durante o desenvolvimento do \textit{backend} ocorreu o contratempo de distinguir os dados retornados de um usuário autenticado na aplicação em relação aos dados expostos de usuários externos. Para solucionar tal desafio, foi necessário implementar \textit{Serializers} distintos para cada contexto de acesso. Essa separação de responsabilidades contribuiu para o padrão arquitetural e construção e escalabilidade da API para funcionalidades desenvolvidas posteriormente.
+Durante o desenvolvimento do \textit{backend} ocorreu o contratempo de distinguir os dados retornados de um usuário autenticado na aplicação em relação aos dados expostos de usuários externos. Para solucionar tal desafio, foi necessário implementar \textit{Serializers} distintos para cada contexto de acesso. Essa separação de responsabilidades contribuiu para o padrão arquitetural, a construção e a escalabilidade da API para funcionalidades desenvolvidas posteriormente.
 
 Houve uma dificuldade no desenvolvimento do \textit{frontend} dessa funcionalidade. O CA04 exige que as alterações sejam refletidas imediatamente no perfil do usuário. Entretanto, a foto de perfil não estava sendo alterada na página de perfil após sua substituição. Após investigação, foi descoberto que isso se devia ao fato do navegador fazer \textit{cache} da imagem. Como ambas as imagens estavam compartilhando o mesmo nome no \textit{data lake} e no dado retornado pela requisição do \textit{backend}, o navegador assumia que não havia alterações e não buscava a nova foto.
 
-Para resolver isso foi utilizada a técnica \textit{Cache Busting}, que segundo \citeonline{cacheBusting}, trata-se de forçar o navegador a fazer o \textit{download} da última versão de um arquivo, ao invés de utilizar uma versão ultrapassada armazenada em \textit{cache}. Isso foi feito adicionando o horário exato que a página é acessada à fonte da imagem no componente visual que exibe a foto de perfil, dessa maneira sempre alterando o nome e prevenindo o uso da versão em \textit{cache}.
+Para resolver essa situação, foi utilizada a técnica \textit{Cache Busting}, que segundo \citeonline{cacheBusting}, trata-se de forçar o navegador a fazer o \textit{download} da última versão de um arquivo, ao invés de utilizar uma versão ultrapassada armazenada em \textit{cache}. Isso foi feito adicionando o horário exato que a página é acessada à fonte da imagem no componente visual que exibe a foto de perfil. Dessa maneira, sempre alterando o nome e prevenindo o uso da versão em \textit{cache}.
 
 \subsection[US05: Definir Agenda e US06: Gerenciar Especialidades]{US05: Definir Agenda e US06: Gerenciar Especialidades}
 \label{sec:us05}
@@ -531,7 +531,7 @@ Essas funcionalidades são disponibilizadas ao usuário na página de edição d
 \begin{figure}[H]
     \centering
     \caption{Seção de gerenciamento de áreas e especialidades.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/editarAreas.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/editarAreas.png}
 
 
     Fonte: Autoria própria.
@@ -547,7 +547,7 @@ A parte da seção dedicada ao gerenciamento de disponibilidades pode ser observ
 \begin{figure}[H]
     \centering
     \caption{Seção de gerenciamento de disponibilidades.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/areaDisponibilidade.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/areaDisponibilidade.png}
 
 
     Fonte: Autoria própria.
@@ -562,7 +562,7 @@ Ao lado de cada um desses itens existe o ícone de uma lixeira, que quando clica
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} de deleção de disponibilidade.} 
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/modalApagarDisponibilidade.png}
+    \includegraphics[width=0.6\textwidth, keepaspectratio]{figuras/modalApagarDisponibilidade.png}
 
 
     Fonte: Autoria própria.
@@ -574,18 +574,18 @@ Ao lado de cada um desses itens existe o ícone de uma lixeira, que quando clica
 
 A adição de novas áreas de conhecimento, especialidades e disponibilidades são feitas por \textit{modais}. Ambas as \textit{modais} já foram apresentadas anteriormente nas Figuras \ref{fig:modalArea} e \ref{fig:modalAgenda} da Seção \ref{sec:us20}.
 
-Essas alterações, bem como as alterações em informações de perfil da US04, só são efetuadas se o usuário clica no botão ``Salvar'' na página. Quando isso é feito, é feita uma verificação nas mudanças feitas nas áreas de tutor.
+Essas alterações, bem como as alterações em informações de perfil da US04, só são efetuadas se o usuário clica no botão ``Salvar'' na página. Quando isso é feito, ocorre uma verificação nas mudanças realizadas nas áreas de tutor.
 
-Caso um usuário não possua nenhuma área, especialidade e disponibilidade, mas adicione essas informações em seu perfil, ele é registrado como um tutor, e passa a ser visível para outros na página de busca e recomendação de tutores.
+Caso um usuário não possua área, especialidade e disponibilidade, mas adicione essas informações em seu perfil, ele é registrado como um tutor, e passa a ser visível para outros na página de busca e recomendação de tutores.
 
-Se o usuário possuía áreas, especialidades e disponibilidades mas optou por apagar todas elas, ele não é mais visível nos resultados de pesquisa de tutores. Entretanto, continua registrado como tutor no banco de dados, a fim de se manter o histórico de sessões que outros aprendizes tiveram com ele. Destaca-se novamente que, para ser um tutor, um usuário deve possuir ao menos uma disponibilidade, uma área de conhecimento e uma especialidade.
+Se o usuário possuía áreas, especialidades e disponibilidades, mas optou por apagar todas elas, ele não é mais visível nos resultados de pesquisa de tutores. Entretanto, continua registrado como tutor no banco de dados, a fim de se manter o histórico de sessões que outros aprendizes tiveram com ele. Novamente, destaca-se que, para ser um tutor, um usuário deve possuir ao menos uma disponibilidade, uma área de conhecimento e uma especialidade.
 
-Durante o desenvolvimento dessa US, os autores implementaram uma melhoria importante: não permitir que um tutor apague uma disponibilidade que possua solicitações pendentes ou sessões confirmadas. Nessa situação, o tutor deve cancelar a solicitação ou esperar um horário após a sessão para então prosseguir com a deleção. Uma mensagem de aviso é exibida ao usuário informando-o isso quando um dia em que alguma disponibilidade possua pendência é clicada. A mensagem pode ser observada na Figura \ref{fig:avisoDelecao}, em que tanto a mensagem quanto a disponibilidade com pendência são exibidas em vermelho.
+Durante o desenvolvimento dessa US, os autores implementaram uma melhoria importante: não permitir que um tutor apague uma disponibilidade que possua solicitações pendentes ou sessões confirmadas. Nessa situação, o tutor deve cancelar a solicitação ou esperar um horário após a sessão para então prosseguir com a deleção. Uma mensagem de aviso é exibida ao usuário informando-o isso quando um dia em que alguma disponibilidade possua pendência é clicada. A mensagem pode ser observada na Figura \ref{fig:avisoDelecao}, em que tanto a mensagem; quanto a disponibilidade com pendência são exibidas em vermelho.
 
 \begin{figure}[H]
     \centering
     \caption{Mensagem de aviso sobre deleção de disponibilidade.}
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/avisoDelecao.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/avisoDelecao.png}
 
 
     Fonte: Autoria própria.
@@ -595,11 +595,11 @@ Durante o desenvolvimento dessa US, os autores implementaram uma melhoria import
     \label{fig:avisoDelecao}
 \end{figure}
 
-Nessa situação o tutor também não consegue apagar todas as áreas e especialidades que possui registradas, pois a aplicação não permite dados parciais como tutor, como ter somente disponibilidade ou ter somente área e especialidade. Portanto, ele continua como tutor até lidar com a solicitação ou até a sessão de tutoria ser feita.
+Nessa situação, o tutor também não consegue apagar todas as áreas e especialidades que possui registradas, pois a aplicação não permite dados parciais como tutor, como ter somente disponibilidade ou ter somente área e especialidade. Portanto, ele continua como tutor até lidar com a solicitação ou até a sessão de tutoria ser feita.
 
-Durante o desenvolvimento desta funcionalidade, foi notado pelos autores a necessidade de fazer uma melhoria na modelagem do banco de dados para melhor atender o gerenciamento de disponibilidades. Inicialmente o banco de dados possuía duas tabelas, ``SESSAO'' e ``SOLICITACAO'', onde foi planejado que o tutor criaria sessões e disponibilizaria os horários na sessão, enquanto o aprendiz iria solicitar participação nela. Entretanto, foi decidido que seria mais eficiente criar a tabela ``AGENDA'' para conter os registros de disponibilidade do tutor, e somente ao aceitar a solicitação do aluno cria-se a sessão.
+Durante o desenvolvimento desta funcionalidade, foi notado pelos autores a necessidade de fazer uma melhoria na modelagem do banco de dados para melhor atender o gerenciamento de disponibilidades. Inicialmente, o banco de dados possuía duas tabelas, ``SESSAO'' e ``SOLICITACAO'', onde foi planejado que o tutor criaria sessões e disponibilizaria os horários na sessão; enquanto o aprendiz iria solicitar participação nela. Entretanto, foi decidido que seria mais eficiente criar a tabela ``AGENDA'' para conter os registros de disponibilidade do tutor, e somente ao aceitar a solicitação do aluno cria-se a sessão.
 
-Não houveram muitas dificuldades técnicas no \textit{frontend} dessas funcionalidades. O maior empecilho foi a criação do elemento visual de disponibilidade, que é um elemento com maior grau de complexidade em questão de lógica, visto que precisa mostrar os sete dias da semana e as disponibilidades de cada dia separadamente.
+Não ocorreram muitas dificuldades técnicas no \textit{frontend} dessas funcionalidades. O maior empecilho foi a criação do elemento visual de disponibilidade, que é um elemento com maior grau de complexidade em questão de lógica, visto que precisa mostrar os sete dias da semana e as disponibilidades de cada dia separadamente.
 
 \subsection[US07: Solicitar Horário]{US07: Solicitar Horário}
 \label{sec:us07}
@@ -615,7 +615,7 @@ A \textit{modal} pode ser observada parcialmente na Figura \ref{fig:modalSolicit
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} de solicitação de sessão.}
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/modalSolicitacao.png}
+    \includegraphics[width=0.6\textwidth, keepaspectratio]{figuras/modalSolicitacao.png}
 
 
     Fonte: Autoria própria.
@@ -630,7 +630,7 @@ O restante da \textit{modal} pode ser observado na Figura \ref{fig:modalSolicita
 \begin{figure}[H]
     \centering
     \caption{Continuação da \textit{modal} de solicitação de sessão.}
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/modalSolicitacao2.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/modalSolicitacao2.png}
 
 
     Fonte: Autoria própria.
@@ -640,14 +640,14 @@ O restante da \textit{modal} pode ser observado na Figura \ref{fig:modalSolicita
     \label{fig:modalSolicitacao2}
 \end{figure}
 
-O usuário pode então verificar o estado de sua solicitação na página de solicitações e sessões, acessível clicando no item ``Solicitações'' no menu do cabeçalho. Nessa página, ao clicar na aba ``Minhas Solicitações'', o usuário pode ver \textit{cards} com as informações da solicitação realizada. Solicitações em estado de pendência são exibidas nessa seção, enquanto que solicitações aceitas pelo tutor são exibidas na aba ``Sessões Aceitas como Aprendiz'', onde são exibidas as mesmas informações que o \textit{card} de ``Minhas Solicitações'', apenas mudando o valor do campo \textit{Status} para ``ACEITO''. 
+O usuário pode então verificar o estado de sua solicitação na página de solicitações e sessões, acessível, clicando no item ``Solicitações'' no menu do cabeçalho. Nessa página, ao clicar na aba ``Minhas Solicitações'', o usuário pode ver \textit{cards} com as informações da solicitação realizada. Solicitações em estado de pendência são exibidas nessa seção, enquanto que solicitações aceitas pelo tutor são exibidas na aba ``Sessões Aceitas como Aprendiz'', onde são exibidas as mesmas informações que o \textit{card} de ``Minhas Solicitações'', apenas mudando o valor do campo \textit{Status} para ``ACEITO''. 
 
 O menu de cabeçalho da página pode ser observado na Figura \ref{fig:paginaSolicitacao1}, sendo exibidas as absa para visualizar as sessões aceitas como aprendiz e como tutor, solicitações pendentes de aprovação por parte do usuário (opção ``SOLICITAÇÕES PENDENTES'') e a citada aba ``Minhas Solicitacoes'', que está selecionada.
 
 \begin{figure}[H]
     \centering
     \caption{Menu da página de Gerenciamento de Sessões e Solicitações.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/paginaSolicitacao1.png}
+    \includegraphics[width=0.65\textwidth, keepaspectratio]{figuras/paginaSolicitacao1.png}
 
 
     Fonte: Autoria própria.
@@ -662,7 +662,7 @@ A Figura \ref{fig:paginaSolicitacao2} apresenta solicitações exibidas na aba `
 \begin{figure}[H]
     \centering
     \caption{\textit{Cards} de solicitações de ``Minhas Solicitações''.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/paginaSolicitacao2.png}
+    \includegraphics[width=0.65\textwidth, keepaspectratio]{figuras/paginaSolicitacao2.png}
 
 
     Fonte: Autoria própria.
@@ -677,7 +677,7 @@ A Figura \ref{fig:paginaSolicitacao3} apresenta um \textit{card} de uma sessão 
 \begin{figure}[H]
     \centering
     \caption{\textit{Card} de sessão aceita em ``Sessões Aceitas como Aprendiz''.}
-    \includegraphics[width=0.45\textheight, keepaspectratio]{figuras/paginaSolicitacao3.png}
+    \includegraphics[width=0.4\textwidth, keepaspectratio]{figuras/paginaSolicitacao3.png}
 
 
     Fonte: Autoria própria.
@@ -687,18 +687,18 @@ A Figura \ref{fig:paginaSolicitacao3} apresenta um \textit{card} de uma sessão 
     \label{fig:paginaSolicitacao3}
 \end{figure}
 
-São feitas verificações de solicitações pendentes e das sessões confirmadas, tanto do usuário como tutor e aprendiz, quanto do tutor também nos papéis de tutor e aprendiz na \textit{modal} de solicitação de sessão.
+São feitas verificações de solicitações pendentes e das sessões confirmadas, tanto do usuário como tutor e aprendiz; quanto do tutor também nos papéis de tutor e aprendiz na \textit{modal} de solicitação de sessão.
 
 O objetivo dessas verificações é impedir que um usuário solicite uma sessão em um dia e horário que já solicitou anteriormente com esse tutor e cuja solicitação ainda está pendente. Além disso, também impedir que um usuário solicite uma sessão em um dia e horário em que ele ou o tutor já possuem uma sessão. Caso um dia esteja totalmente ocupado na agenda de um tutor, ele é exibido em vermelho. Caso um horário possua uma solicitação pendente por parte do usuário, ele é colorido em amarelo. Por fim, caso um horário possua uma sessão confirmada, seja do lado do usuário ou do tutor, ele é exibido em vermelho. Em todos os casos, o usuário não consegue realizar a solicitação.
 
 Para atender ao CA04 dessa US (o tutor ser notificado de que recebeu uma nova solicitação de agendamento), e o tutor está navegando na aplicação e um usuário realiza uma solicitação de sessão, uma notificação com uma mensagem informativa aparece em sua tela informando-o que uma nova solicitação foi feita para ele.
 
-Além disso, uma notificação visual é realizada no menu de cabeçalho, exibindo-se um ícone vermelho com a quantidade de solicitações pendentes do tutor. Ambas as notificações podem ser observadas na Figura \ref{fig:notificacoesSolicitacao}, sendo a notificação com mensagem informativa exibida em azul e a notificação do cabeçalho sendo exibida ao lado da opção ``Solicitações''.
+Além disso, uma notificação visual é realizada no menu de cabeçalho, exibindo-se um ícone vermelho com a quantidade de solicitações pendentes do tutor. Ambas as notificações podem ser observadas na Figura \ref{fig:notificacoesSolicitacao}, sendo a notificação com mensagem informativa exibida em azul, e a notificação do cabeçalho sendo exibida ao lado da opção ``Solicitações''.
 
 \begin{figure}[H]
     \centering
     \caption{Notificações de solicitação exibidas para o tutor.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/notificacoesSolicitacao.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/notificacoesSolicitacao.png}
 
 
     Fonte: Autoria própria.
@@ -708,13 +708,13 @@ Além disso, uma notificação visual é realizada no menu de cabeçalho, exibin
     \label{fig:notificacoesSolicitacao}
 \end{figure}
 
-A quantidade de solicitações pendentes do tutor é obtida através de uma requisição ao \textit{backend} que ocorre em um intervalo de 2 segundos e que retorna, além da quantidade de solicitações pendentes, a quantidade de sessões confirmadas que o usuário possui, como tutor e como aprendiz, e a quantidade de mensagens novas que possui. A fins de otimização, essa requisição só ocorre caso o usuário esteja com a aba da aplicação aberta no navegador.
+A quantidade de solicitações pendentes do tutor é obtida através de uma requisição ao \textit{backend}, que ocorre em um intervalo de 2 segundos e que retorna, além da quantidade de solicitações pendentes, a quantidade de sessões confirmadas que o usuário possui, como tutor e como aprendiz, e a quantidade de mensagens novas que possui. Visando a otimização, essa requisição só ocorre caso o usuário esteja com a aba da aplicação aberta no navegador.
 
-Os autores optaram por realizar notificações visuais ao invés de e-mails por pensarem que os e-mails poderiam facilmente se tornar um \textit{spam}. Um tutor regularmente ativo na aplicação poderia receber vários e-mails de pedidos de solicitação, o que prejudicaria sua experiência.
+Os autores optaram por realizar notificações visuais ao invés de \textit{e-mails} por pensarem que os \textit{e-mails} poderiam facilmente se tornar um \textit{spam}. Um tutor regularmente ativo na aplicação poderia receber vários \textit{e-mails} de pedidos de solicitação, o que prejudicaria sua experiência.
 
 Uma melhoria pensada e realizada durante o desenvolvimento foi a adição de solicitações recorrentes. Os autores julgaram ser uma boa adição à funcionalidade para atender a situação de um usuário que deseja marcar solicitações com o mesmo tutor, nos mesmos dias e horários, evitando que o mesmo realizasse todo o percurso de buscar o tutor e agendar as solicitações para realizar essa ação.
 
-Durante o desenvolvimento desta funcionalidade foram feitas alterações no banco de dados. Foram acrescentados os atributos ``agendaId'', ``areaId'', ``especialidadeId'', ``recorrente'', ``dataPretendida'' e ``estado'' (que é um ENUM que aceita os valores ``ACEITO'', ``PENDENTE'', ``RECUSADO'' e ``RECORRENTE''). Isso foi feito para exibição de informações no \textit{card} de solicitação (área de conhecimento, especialidade, data pretendida e horário da solicitação), para possibilidade da funcionalidade de recorrência e para gerenciamento de estado da solicitação.
+Durante o desenvolvimento desta funcionalidade, foram feitas alterações no banco de dados. Foram acrescentados os atributos ``agendaId'', ``areaId'', ``especialidadeId'', ``recorrente'', ``dataPretendida'' e ``estado'' (que é um ENUM que aceita os valores ``ACEITO'', ``PENDENTE'', ``RECUSADO'' e ``RECORRENTE''). Isso foi feito para exibição de informações no \textit{card} de solicitação (área de conhecimento, especialidade, data pretendida e horário da solicitação), para possibilidade da funcionalidade de recorrência e para gerenciamento de estado da solicitação.
 
 O desenvolvimento do \textit{backend} enfrentou obstáculos principalmente para estabelecer a nova modelagem do banco de dados, como descrito na Seção \ref{sec:us05}.
 
@@ -724,12 +724,12 @@ O desenvolvimento do \textit{frontend} dessa US passou por dificuldades. Embora 
 
 A estimativa inicial para o desenvolvimento dessas US era na Semana 5. O \textit{backend} teve o desenvolvimento em paralelo com a US07, e após este período houve refatorações de regras de negócios. O \textit{frontend} foi desenvolvido durante o período de uma semana.
 
-Quando uma solicitação é feita para um tutor, ela aparece na aba ``Solicitações Pendentes'' da página de solicitações. Nesta aba são exibidas as informações da solicitação, botões para aceitar ou recusar e também o prazo que o tutor tem para responder à ela, em horas, conforme pode ser observado na Figura \ref{fig:cardSolicitacaoPendente}.
+Quando uma solicitação é feita para um tutor, ela aparece na aba ``Solicitações Pendentes'' da página de solicitações. Nesta aba, são exibidas as informações da solicitação, botões para aceitar ou recusar e também o prazo que o tutor tem para responder à ela, em horas, conforme pode ser observado na Figura \ref{fig:cardSolicitacaoPendente}.
 
 \begin{figure}[H]
     \centering
     \caption{\textit{Card} de solicitação pendentes.}
-    \includegraphics[width=0.25\textheight, keepaspectratio]{figuras/cardSolicitacaoPendente.png}
+    \includegraphics[width=0.3\textwidth, keepaspectratio]{figuras/cardSolicitacaoPendente.png}
 
 
     Fonte: Autoria própria.
@@ -750,7 +750,7 @@ Um exemplo de \textit{card} de sessão aceita, como aprendiz, já foi apresentad
 \begin{figure}[H]
     \centering
     \caption{Notificação de sessão aceita no menu do cabeçalho.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/notificacaoSessaoConfirmada.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/notificacaoSessaoConfirmada.png}
 
 
     Fonte: Autoria própria.
@@ -760,7 +760,7 @@ Um exemplo de \textit{card} de sessão aceita, como aprendiz, já foi apresentad
     \label{fig:notificacaoSessaoConfirmada}
 \end{figure}
 
-Essa forma de notificação, ao invés de notificação por e-mail, ocorreu para se evitar \textit{spam}, pois um aprendiz ou um tutor regularmente ativo na aplicação poderia receber vários e-mails de recusa ou confirmação de sessão, prejudicando a experiência do usuário.
+Essa forma de notificação, ao invés de notificação por \textit{e-mail}, ocorreu para se evitar \textit{spam}, pois um aprendiz ou um tutor regularmente ativo na aplicação poderia receber vários \textit{e-mails} de recusa ou confirmação de sessão, prejudicando a experiência do usuário.
 
 Foram realizadas alterações no banco de dados durante o desenvolvimento. A tabela ``SESSAO'' recebeu os atributos ``areaId'', ``especialidadeId'' e ``dataSessao'' para exibição das informações da área de conhecimento, especialidade e a data da sessão no \textit{card} dela.
 
@@ -780,18 +780,18 @@ Isso levou à refatorações na funcionalidade, de modo que as regras de negóci
 
 \item Caso a solicitação seja para o dia seguinte, ela permanece válida até o horário de início da sessão pretendida;
 
-\item Caso a solicitação seja para uma data posterior, ela permanece válida até as 23:59 do dia seguinte à sua criação;
+\item Caso a solicitação seja para uma data posterior, ela permanece válida até as 23:59 do dia seguinte à sua criação, e
 
 \item Caso a solicitação seja para a semana seguinte e os dias seguintes sejam sábado e domingo, ela permanece válida até as 23:59 de segunda-feira, exceto se a solicitação for agendada para a própria segunda-feira, situação em que permanece válida até o horário de início da sessão pretendida.
 
 \end{itemize}
 
-Se uma solicitação expira, é enviado um e-mail tanto para o tutor quanto para o aprendiz os notificando dessa ocorrência, cujo texto é diferente para se adequar aos diferentes papéis. Como exemplo, o e-mail enviado para o aprendiz pode ser observado na Figura \ref{fig:emailExpiracaoSolicitacao}, que informa o assunto e a data da solicitação expirada e que o aprendiz pode realizar uma nova solicitação.
+Se uma solicitação expira, é enviado um \textit{e-mail} tanto para o tutor; quanto para o aprendiz os notificando dessa ocorrência, cujo texto é diferente para se adequar aos diferentes papéis. Como exemplo, o \textit{e-mail} enviado para o aprendiz pode ser observado na Figura \ref{fig:emailExpiracaoSolicitacao}, que informa o assunto e a data da solicitação expirada e que o aprendiz pode realizar uma nova solicitação.
 
 \begin{figure}[H]
     \centering
-    \caption{E-mail informativo sobre a expiração de uma solicitação para o aprendiz.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/emailExpiracaoSolicitacao.png}
+    \caption{\textit{E-mail} informativo sobre a expiração de uma solicitação para o aprendiz.}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/emailExpiracaoSolicitacao.png}
 
 
     Fonte: Autoria própria.
@@ -801,11 +801,11 @@ Se uma solicitação expira, é enviado um e-mail tanto para o tutor quanto para
     \label{fig:emailExpiracaoSolicitacao}
 \end{figure}
 
-Houve uma dificuldade no desenvolvimento dessa US. No \textit{frontend} o horário de expiração exibido no \textit{card} da solicitação estava incorreto. Após investigação no código, não foram encontradas falhas na lógica do cálculo. A falha na verdade estava no próprio Django. O fuso horário do Django, por padrão, não é o mesmo do Brasil, causando a diferença de horas. Quando isso foi ajustado, os horários foram corrigidos.
+Houve uma dificuldade no desenvolvimento dessa US. No \textit{frontend}, o horário de expiração exibido no \textit{card} da solicitação estava incorreto. Após investigação no código, não foram encontradas falhas na lógica do cálculo. A falha, na verdade, estava no próprio Django. O fuso horário do Django, por padrão, não é o mesmo do Brasil, causando a diferença de horas. Quando isso foi ajustado, os horários foram corrigidos.
 
 \subsection[US10: Avaliar Tutor e US11: Avaliar Aprendiz]{US10: Avaliar Tutor e US11: Avaliar Aprendiz}
 
-Essas US serão descritas na mesma Seção, visto que são funcionalmente idênticas. A estimativa inicial para o desenvolvimento da US10 era na Semana 7, enquanto que a US11 seria desenvolvida na Semana 8. O \textit{backend} foi desenvolvido antes da Semana 8, passando por refatorações posteriores. O desenvolvimento do \textit{frontend} foi feito na Semana 8.
+Essas US serão descritas na mesma Seção, visto que são funcionalmente idênticas. A estimativa inicial para o desenvolvimento da US10 era na Semana 7; enquanto que a US11 seria desenvolvida na Semana 8. O \textit{backend} foi desenvolvido antes da Semana 8, passando por refatorações posteriores. O desenvolvimento do \textit{frontend} foi feito na Semana 8.
 
 Assim que o usuário faz \textit{login} na aplicação, é feita uma requisição ao \textit{backend} para se obter quais sessões estão pendentes de avaliação por parte do mesmo. Caso existam, são exibidas \textit{modais}, uma por vez, com informações relevantes, como nome e foto do tutor ou do aprendiz, o assunto da sessão e a data e horário em que foi feita. O usuário pode, então, avaliar o outro participante com uma nota de 1 a 5 estrelas, bem como escrever um comentário de até 200 caracteres. O texto muda de acordo com o papel do usuário que está avaliando a sessão (tutor ou aprendiz). 
 
@@ -814,7 +814,7 @@ Como exemplo, a \textit{modal} de avaliação de uma tutora pode ser observada p
 \begin{figure}[H]
     \centering
     \caption{Parte da \textit{modal} de avaliação de tutor.}
-    \includegraphics[width=0.45\textheight, keepaspectratio]{figuras/modalAvaliacao1.png}
+    \includegraphics[width=0.5\textwidth, keepaspectratio]{figuras/modalAvaliacao1.png}
 
 
     Fonte: Autoria própria.
@@ -829,7 +829,7 @@ O restante da \textit{modal} pode ser observada na Figura \ref{fig:modalAvaliaca
 \begin{figure}[H]
     \centering
     \caption{Continuação da \textit{modal} de avaliação de tutor.}
-    \includegraphics[width=0.45\textheight, keepaspectratio]{figuras/modalAvaliacao2.png}
+    \includegraphics[width=0.5\textwidth, keepaspectratio]{figuras/modalAvaliacao2.png}
 
 
     Fonte: Autoria própria.
@@ -841,14 +841,14 @@ O restante da \textit{modal} pode ser observada na Figura \ref{fig:modalAvaliaca
 
 Para forçar o usuário a realizar a avaliação, a \textit{modal} não apresenta botão ou ícone para ser fechada, e clicar fora dela também não a fecha. Assim que uma sessão é avaliada, a próxima é exibida para avaliação logo em seguida. O usuário somente consegue utilizar a aplicação após avaliar todas as sessões pendentes.
 
-As avaliações podem ser visualizadas em uma seção dedicada à elas na página de perfil. Caso um usuário seja tutor na aplicação, é possível visualizar tanto avaliações como aprendiz como quanto tutor, sendo possível filtrar e ordenar os resultados. Caso um usuário não tenha redigido um comentário, o texto ``O usuário não escreveu comentário para essa avaliação'' é exibido. Vale notar que, seguindo o CA05, a avaliação só se torna visível para o outro participante (e no perfil público dele) após ele também ter feito a avaliação sobre o usuário nessa sessão ou após um prazo de 48 horas ter passado (o que ocorrer primeiro).
+As avaliações podem ser visualizadas em uma seção dedicada às mesmas na página de perfil. Caso um usuário seja tutor na aplicação, é possível visualizar tanto avaliações como aprendiz como quanto tutor, sendo possível filtrar e ordenar os resultados. Caso um usuário não tenha redigido um comentário, o texto ``O usuário não escreveu comentário para essa avaliação'' é exibido. Vale notar que, seguindo o CA05, a avaliação só se torna visível para o outro participante (e no perfil público dele) após ele também ter feito a avaliação sobre o usuário nessa sessão ou após um prazo de 48 horas ter passado (o que ocorrer primeiro).
 
 Os \textit{cards} de avaliações realizadas sobre um usuário podem ser observadas na Figura \ref{fig:secaoAvaliacoes}, que exibe duas avaliações com comentários. 
 
 \begin{figure}[H]
     \centering
     \caption{Avaliações com comentários sobre um usuário.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/secaoAvaliacoes.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/secaoAvaliacoes.png}
 
 
     Fonte: Autoria própria.
@@ -868,9 +868,9 @@ Não houve dificuldades para \textit{backend} e \textit{frontend} dessas funcion
 
 A estimativa inicial para o desenvolvimento dessa US era na Semana 8, juntamente com a US11. O \textit{frontend} foi desenvolvido posterior à essa semana.
 
-A reputação de um usuário como tutor e como aprendiz pode ser visualizada em diferentes partes da aplicação. Na página de perfil são exibidos a avaliação média como aprendiz e como tutor, acompanhada da quantidade de avaliações públicas realizadas por outros usuários nesses papéis, sendo a avaliação como tutor exibida somente se o usuário é considerado um tutor na aplicação, de acordo com os critérios já mencionados na Seção \ref{sec:us04}. As reputações podem ser observadas na Figura \ref{fig:telaPerfil1}.
+A reputação de um usuário como tutor e como aprendiz pode ser visualizada em diferentes partes da aplicação. Na página de perfil, são exibidos a avaliação média como aprendiz e como tutor, acompanhada da quantidade de avaliações públicas realizadas por outros usuários nesses papéis, sendo a avaliação como tutor exibida somente se o usuário é considerado um tutor na aplicação, de acordo com os critérios já mencionados na Seção \ref{sec:us04}. As reputações podem ser observadas na Figura \ref{fig:telaPerfil1}.
 
-Inicialmente ambas as notas inicialmente começam com o valor máximo, 5.0, sendo alteradas conforme as avaliações dos usuários são feitas. A nota somente é alterada após a avaliação se tornar pública. Todas as avaliações são consideradas no cálculo da nota média de avaliação.
+Inicialmente, ambas as notas começam com o valor máximo, 5.0, sendo alteradas conforme as avaliações dos usuários são feitas. A nota somente é alterada após a avaliação se tornar pública. Todas as avaliações são consideradas no cálculo da nota média de avaliação.
 
 Os autores pensaram em uma melhoria para essa funcionalidade, que seria exibi-las também nos \textit{cards} de solicitação e de sessões confirmadas, de acordo com o contexto. Por exemplo, a reputação do usuário como aprendiz é exibida no \textit{card} de solicitação, a fim de ajudar o tutor em sua decisão de aceitar ou recusar. Por outro lado, a reputação de um usuário como tutor é exibida no \textit{card} de sessão confirmada na aba "Sessões Aceitas como Aprendiz". A reputação em uma solicitação pendente como aprendiz pode ser observada na Figura \ref{fig:paginaSolicitacao2}.
 
@@ -880,12 +880,12 @@ Não houve dificuldade no desenvolvimento do \textit{frontend} e do \textit{back
 
 A estimativa inicial para o desenvolvimento dessa US era na Semana 9, de 3 a 9 de maio. O \textit{backend} e o \textit{frontend} foram desenvolvidos posteriores à essa estimativa.
 
-A comunicação por mensagens é iniciada quando um usuário envia uma mensagem para um tutor. Isso é feito é feito navegando até a página do perfil do tutor e clicando no botão ``Enviar Mensagem''. Fazer isso causa a exibição de uma \textit{modal} na tela, permitindo a escrita da mensagem. A \textit{modal} pode ser observada na Figura \ref{fig:modalMensagens}, que exibe o campo de digitação da mensagem.
+A comunicação por mensagens é iniciada quando um usuário envia uma mensagem para um tutor. Isso é feito navegando até a página do perfil do tutor e clicando no botão ``Enviar Mensagem''. Fazer isso causa a exibição de uma \textit{modal} na tela, permitindo a escrita da mensagem. A \textit{modal} pode ser observada na Figura \ref{fig:modalMensagens}, que exibe o campo de digitação da mensagem.
 
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} de envio de mensagem.}
-    \includegraphics[width=0.55\textheight, keepaspectratio]{figuras/modalMensagens.png}
+    \includegraphics[width=0.5\textwidth, keepaspectratio]{figuras/modalMensagens.png}
 
 
     Fonte: Autoria própria.
@@ -906,7 +906,7 @@ A janela de mensagens pode ser observada na Figura \ref{fig:janelaMensagens}, qu
 \begin{figure}[H]
     \centering
     \caption{Página de mensagens.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/janelaMensagens.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/janelaMensagens.png}
 
 
     Fonte: Autoria própria.
@@ -916,27 +916,27 @@ A janela de mensagens pode ser observada na Figura \ref{fig:janelaMensagens}, qu
     \label{fig:janelaMensagens}
 \end{figure}
 
-Essa requisição se difere da requisição mencionada na Seção \ref{sec:us07}, que retorna o total de mensagens não lidas, enquanto que a requisição da página de mensagens retorna a quais comunicações cada mensagem pertence.
+Essa requisição difere-se da requisição mencionada na Seção \ref{sec:us07}, que retorna o total de mensagens não lidas; enquanto que a requisição da página de mensagens retorna a quais comunicações cada mensagem pertence.
 
 A arquitetura inicial do módulo de mensagens na base de dados passou por reestruturações técnicas relevantes. A principal alteração consistiu na substituição do uso de \textit{Enums} para a identificação do remetente, adotando-se, em seu lugar, o relacionamento direto por meio do \textit{id} do usuário que originou a ação. Além disso, introduziu-se um atributo booleano na entidade de mensagem com o propósito de indicar de forma explícita se o conteúdo já foi visualizado pelo destinatário.
 
-Houveram dificuldades no desenvolvimento dessa US, sendo a mais difícil de ser completada de toda a aplicação. Isso se deve ao fato de nenhum dos autores possuírem experiência prévia no desenvolvimento de uma comunicação por mensagens.
+Ocorreram dificuldades no desenvolvimento dessa US, sendo a mais difícil de ser completada de toda a aplicação. Isso se deve ao fato de nenhum dos autores possuir experiência prévia no desenvolvimento de uma comunicação por mensagens.
 
-No \textit{frontend} houveram dúvidas de como obter o histórico de mensagens da comunicação, visto que carregar todas as mensagens em uma única requisição poderia torná-la lenta, além de ineficiente, visto que o usuário poderia estar interessado em ler apenas as mensagens mais recentes. Após pesquisa, foi adotada a solução de paginar o \textit{endpoint GET} de mensagens de uma comunicação específica, de modo a trazer as mais recentes primeiro e, caso o usuário role o histórico para cima, novas requisições serem feitas, trazendo as mensagens mais antigas.
+No \textit{frontend}, ocorreram dúvidas de como obter o histórico de mensagens da comunicação, visto que carregar todas as mensagens em uma única requisição poderia torná-la lenta, além de ineficiente. Isso ocorreu, pois o usuário poderia estar interessado em ler apenas as mensagens mais recentes. Após pesquisa, foi adotada a solução de paginar o \textit{endpoint GET} de mensagens de uma comunicação específica, de modo a trazer as mais recentes primeiro e, caso o usuário role o histórico para cima, novas requisições serem feitas, trazendo as mensagens mais antigas.
 
-Outra dúvida foi como obter as mensagens enviadas pelos usuários enquanto ambos estão com a comunicação selecionada, a fim de, de fato, se obter uma interação. A solução foi usar a citada requisição para se obter as mensagens em um intervalo de 2 segundos. Esse intervalo foi considerado ideal pois permite um carregamento rápido de mensagens ao mesmo tempo que não é curto o suficiente para sobrecarregar o servidor do \textit{backend}.
+Outra dúvida foi como obter as mensagens enviadas pelos usuários enquanto ambos estão com a comunicação selecionada, a fim de, de fato, se obter uma interação. A solução foi usar a citada requisição para se obter as mensagens em um intervalo de 2 segundos. Esse intervalo foi considerado ideal, pois permite um carregamento rápido de mensagens ao mesmo tempo que não é curto o suficiente para sobrecarregar o servidor do \textit{backend}.
 
 Outra dificuldade foi na obtenção de mensagens de outras comunicações fora a selecionada, e como indicar isso visualmente para o usuário. Para isso foi feita a alteração no banco de dados para a inclusão do atributo de indicação de leitura, e a criação de um \textit{endpoint PATCH} para alteração do valor entre verdadeiro e falso. Dessa forma, foi possível fazer a indicação visual de novas mensagens com os ícones nos \textit{cards} das comunicações.
 
-No \textit{backend} não houve dificuldades, além das refatorações que ocorreram devido a novas propostas de melhorias de regras de negócios e arquitetura realizada pelos autores.
+No \textit{backend}, não houve dificuldades, além das refatorações que ocorreram devido a novas propostas de melhorias de regras de negócios e arquitetura realizada pelos autores.
 
-Vale notar que as notificações de mensagens não lidas trata-se de uma melhoria nessa US, visto que não estava presente nos critérios de aceitação da mesma.
+Vale notar que as notificações de mensagens não lidas representam de uma melhoria nessa US, visto que não estavam presentes nos critérios de aceitação da mesma.
 
 \subsection[US14: Buscar Tutores]{US14: Buscar Tutores}
 
 A estimativa inicial para o desenvolvimento dessa US era na Semana 6, de 12 a 18 de abril. O desenvolvimento do \textit{backend} e do \textit{frontend} ocorreu posterior à essa estimativa.
 
-A página de busca de tutores apresenta inicialmente apenas as opções de filtros e ordenações. Quando o usuário clica no botão ``Pesquisar'', é feita uma requisição ao \textit{backend} que retorna os tutores que atendem aos critérios definidos nos filtros. Caso nenhum filtro tenha sido definido, os tutores são retornados de acordo com a ordem dos registros no banco de dados. Os resultados são paginados e a quantidade de tutores por página podem ser alterados entre 6, 12, e 18. Caso nenhum tutor tenha sido encontrado, um texto informativo é exibido. 
+A página de busca de tutores apresenta inicialmente apenas as opções de filtros e ordenações. Quando o usuário clica no botão ``Pesquisar'', é feita uma requisição ao \textit{backend} que retorna os tutores que atendem aos critérios definidos nos filtros. Caso nenhum filtro tenha sido definido, os tutores são retornados de acordo com a ordem dos registros no banco de dados. Os resultados são paginados e a quantidade de tutores por página pode ser alterada entre 6, 12, e 18. Caso nenhum tutor tenha sido encontrado, um texto informativo é exibido. 
 
 Cada tutor é exibido em um \textit{card}, que exibe seu nome, foto, localização, nota média de avaliação (juntamente com a quantidade de avaliações) e as áreas de conhecimento que o mesmo fornece tutorias. Ao se clicar no botão ``Ver Perfil'', o usuário é redirecionado ao perfil do tutor, onde pode realizar as interações já mencionadas anteriormente (solicitar sessão e enviar mensagem).
 
@@ -945,7 +945,7 @@ A página com resultados pode ser observada na Figura \ref{fig:paginaBuscaTutore
 \begin{figure}[H]
     \centering
     \caption{Página de busca de tutores com resultados.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/paginaBuscaTutores.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/paginaBuscaTutores.png}
 
 
     Fonte: Autoria própria.
@@ -957,7 +957,7 @@ A página com resultados pode ser observada na Figura \ref{fig:paginaBuscaTutore
 
 Uma melhoria realizada durante o desenvolvimento dessa US foi a possibilidade de, além da filtragem dos resultados por área de conhecimento, ser feita a filtragem por especialidade nessa área, tornando a busca mais precisa.
 
-Não houveram dificuldades no desenvolvimento de ambas as frentes dessa US.
+Não ocorreram dificuldades no desenvolvimento de ambas as frentes dessa US.
 
 \subsection[US15: Recomendações]{US15: Recomendações}
 
@@ -966,7 +966,7 @@ A estimativa inicial para o desenvolvimento dessa US era na Semana 10. O desenvo
 A solução para o sistema de recomendação executa uma requisição de um \textit{endpoint GET}, o qual executa o sistema de recomendação híbrido proposto pelos autores. Este sistema utiliza bibliotecas matemáticas avançadas do Python:
 
 \begin{itemize}
-    \item \textbf{Pandas e Numpy:} Usados para a criação de \textit{DataFrames} (estruturas de tabelas tabulares) e operações matemáticas vetoriais;
+    \item \textbf{Pandas e Numpy:} Usados para a criação de \textit{DataFrames} (estruturas de tabelas tabulares) e operações matemáticas vetoriais, e
     \item \textbf{Scikit-learn:} Emprega o método \textit{cosine\_similarity} para calcular distâncias entre vetores, e ``MultiLabelBinarizer'' para realizar a transformação \textit{One-Hot Encoding} (binarização de classes textuais/id) das especialidades.
 \end{itemize}
 
@@ -974,29 +974,29 @@ O algoritmo busca tutores usando filtros baseados nos parâmetros fornecidos na 
 
 \begin{itemize}
     \item \textbf{Área:} É obrigatório fornecer pelo menos a área de conhecimento que se deseja uma tutoria;
-    \item \textbf{Especialidade:} A especialidade, caso enviada, tem prevalência sobre a área;
+    \item \textbf{Especialidade:} A especialidade, caso enviada, tem prevalência sobre a área, e
     \item \textbf{Geolocalização:} Se um raio for fornecido, a distância em quilômetros é conferida. O código traz suporte nativo ao PostGIS (\textit{distance\_lte}) e inclui um método de tolerância (\textit{fallback}) por cálculo de \textit{Haversine} via código puramente matemático, caso não haja extensão espacial no banco de dados.
 \end{itemize}
 
 Após reduzir o número de tutores na consulta ao banco, as informações dos tutores restantes são processadas em massa e montadas em um dicionário focado nas especialidades (``tutor\_specs\_map''), que finalmente se transforma no \textit{DataFrame} ``df\_tutors''.
 
-Depois começa-se a etapa de filtragem baseada em conteúdo. Esta etapa calcula se o perfil intrínseco do tutor satisfaz os interesses do usuário:
+Depois, começa-se a etapa de filtragem baseada em conteúdo. Esta etapa calcula se o perfil intrínseco do tutor satisfaz os interesses do usuário:
 
 \begin{itemize}
     \item O sistema monta um vetor de interesse partindo do zero. O interesse do usuário ``aumenta'' (ganha \textit{boosts}) conforme ações declaradas: receber peso +10.0 se solicitou a especialidade exata, e +2.0 em todos os subtópicos se pediu apenas a área;
-    \item O motor consulta o histórico passado de sessões, atribuindo bônus adicionais caso ele já tenha cursado especialidades específicas;
+    \item O motor consulta o histórico passado de sessões, atribuindo bônus adicionais caso ele já tenha cursado especialidades específicas, e
     \item A \textbf{Similaridade de Cosseno} cruza esse vetor de interesse com as características \textit{One-Hot} do tutor, gerando uma nota inicial (``content\_score''). Ela ainda recebe um incremento caso o tutor resida na mesma cidade (+3.0) ou estado (+1.0), além de bônus atrelados às pontuações nativas da aplicação.
 \end{itemize}
 
-Logo após essa etapa inicia-se a filtragem colaborativa, em que a lógica infere a nota que o usuário daria ao tutor baseado no que usuários de perfis semelhantes pensam:
+Logo após essa etapa, inicia-se a filtragem colaborativa, em que a lógica infere a nota que o usuário daria ao tutor baseado no que usuários de perfis semelhantes pensam:
 
 \begin{itemize}
     \item Monta-se uma \textbf{Matriz de Correlação Usuário-Item} coletando todas as avaliações (``AvaliacaoTutorModel'') na aplicação;
-    \item Uma Similaridade de Cosseno identifica os "10 usuários mais parecidos" com o aluno. Realiza-se, então, uma média ponderada das avaliações desses ``vizinhos próximos'';
+    \item Uma Similaridade de Cosseno identifica os "10 usuários mais parecidos" com o aluno. Realiza-se, então, uma média ponderada das avaliações desses ``vizinhos próximos'', e
     \item Há tratamento de ``Início Frio`'' (\textit{Cold Start}): se for um usuário recém-criado, a predição adota a média universal daquele tutor.
 \end{itemize}
 
-Para a unificação das duas etapas, o \textit{score} colaborativo possui maior peso em comparação ao de conteúdo. A nota final (``final\_score'') se torna igual ao dobro da nota colaborativa somada ao da nota de conteúdo.
+Para a unificação das duas etapas, o \textit{score} colaborativo possui maior peso em comparação ao de conteúdo. A nota final (``final\_score'') torna-se igual ao dobro da nota colaborativa somada ao da nota de conteúdo.
 
 Por último, o algoritmo reordena o \textit{DataFrame} de forma decrescente, remapeia essas notas matemáticas (``final\_score'') dinamicamente na classe ``TutorModel'' como a propriedade virtual ``.score'', e envia a lista ordenada ao paginador ``RecomendacaoPagination'' e respectivo serializador JSON.
 
@@ -1007,7 +1007,7 @@ Os resultados são exibidos da mesma maneira que na página de busca de tutores:
 \begin{figure}[H]
     \centering
     \caption{Página de recomendação de tutores com resultados.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/paginaRecomendacoes.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/paginaRecomendacoes.png}
 
 
     Fonte: Autoria própria.
@@ -1021,7 +1021,7 @@ Houve uma mudança nessa funcionalidade durante o desenvolvimento. Inicialmente,
 
 O desenvolvimento desta funcionalidade no \textit{backend} apresentou obstáculos técnicos significativos, exigindo uma extensa curva de aprendizado sobre a arquitetura de um SR. Devido à complexidade matemática e de engenharia de dados do tema, foi necessário destinar mais de uma \textit{sprint} exclusivamente para o estudo teórico e o planejamento da implementação desta US. Os autores dedicaram-se a pesquisar aprofundadamente o funcionamento das bibliotecas \textit{Pandas}, \textit{NumPy} e \textit{Scikit-learn} para dominar e viabilizar as operações vetoriais e a manipulação de dados. Além da curva de aprendizado com as novas ferramentas, foi imprescindível uma investigação minuciosa sobre filtragem colaborativa e baseada em conteúdo, a fim de compreender de fato as metodologias de cálculo de similaridade e como integrar e ponderar essas lógicas na construção de um algoritmo híbrido otimizado.
 
-Não houveram dificuldades no desenvolvimento do \textit{frontend}.
+Não ocorreram dificuldades no desenvolvimento do \textit{frontend}.
 
 \subsection[US16: Conquistas]{US16: Conquistas}
 
@@ -1032,7 +1032,7 @@ A página de conquistas exibe todas as conquistas da aplicação em forma de \te
 \begin{figure}[H]
     \centering
     \caption{Página de conquistas.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/paginaConquistas.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/paginaConquistas.png}
 
 
     Fonte: Autoria própria.
@@ -1047,7 +1047,7 @@ Quando uma conquista é obtida, é exibida uma notificação visual com a imagem
 \begin{figure}[H]
     \centering
     \caption{Notificação de conquista desbloqueada.}
-    \includegraphics[width=0.45\textheight, keepaspectratio]{figuras/notificacaoConquista.png}
+    \includegraphics[width=0.5\textwidth, keepaspectratio]{figuras/notificacaoConquista.png}
 
 
     Fonte: Autoria própria.
@@ -1066,7 +1066,7 @@ Duas evoluções que os autores pensaram e implementaram para essa US durante o 
 \begin{figure}[H]
     \centering
     \caption{\textit{Cards} de conquistas secretas.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/conquistaSecreta.png}
+    \includegraphics[width=0.8\textwidth, keepaspectratio]{figuras/conquistaSecreta.png}
 
 
     Fonte: Autoria própria.
@@ -1082,7 +1082,7 @@ Ter categorias de conquistas ativa a natureza colecionadora do usuário, incenti
 
 A ideia de conquistas secretas também foi inspirada no sistema do PlayStation, com a diferença de que a aplicação fornece pistas sugestivas para o usuário, algo ausente em troféus secretos. O objetivo era instigar a curiosidade do usuário e fazê-lo ter comportamentos incomuns a fim de destravá-las.
 
-Isso é justamente o conceito do \textit{Core Drive} de Empoderamento da Criatividade e \textit{Feedback}: engajar o usuário em um processo criativo onde precisa descobrir novas estratégias. Além disso, essa mudança também é embasada pelo \textit{Core Drive} de Escassez e Impaciência: o impulso de desejar algo simplesmente porque é raro, exclusivo ou difícil de obter imediatamente. Pelo fato de serem secretas, essas conquistas se tornam mais raras de se ter, gerando um desejo de obtê-las.
+Isso é justamente o conceito do \textit{Core Drive} de Empoderamento da Criatividade e \textit{Feedback}: engajar o usuário em um processo criativo onde precisa descobrir novas estratégias. Além disso, essa mudança também é embasada pelo \textit{Core Drive} de Escassez e Impaciência: o impulso de desejar algo simplesmente porque é raro, exclusivo ou difícil de obter imediatamente. Pelo fato de serem secretas, essas conquistas tornam-se mais raras de se ter, gerando um desejo de obtê-las.
 
 Não houve dificuldades técnicas no desenvolvimento dessa US no \textit{frontend}. O maior empecilho foi a quantidade considerável de conquistas, demandando bastante tempo para a geração de todas as imagens e codificação dos gatilhos de desbloqueio na aplicação.
 
@@ -1092,7 +1092,7 @@ Essas US vão ser relatadas em conjunto por serem muito curtas, não havendo nec
 
 A estimativa inicial para o desenvolvimento delas era na Semana 12. Entretanto, foram adiantadas para a Semana 4, sendo as duas concluídas neste período. O motivo do adiantamento é devido à página de perfil exibir o nível e o título decorativo do usuário. Sendo assim, quando a página estava sendo desenvolvida, essas US foram feitas antecipadamente a fim de se completá-la totalmente.
 
-Essas duas funcionalidades não tiveram nenhum desenvolvimento no \textit{backend}, sendo feitas inteiramente no \textit{frontend}. Foi criado um arquivo que contém os limites de pontos de cada nível, com valores que determinam a faixa de pontuação de cada nível. Além dos limites, o arquivo também contém uma função que recebe uma pontuação e retorna qual é o nível correspondente à ela.
+Essas duas funcionalidades não tiveram desenvolvimento algum no \textit{backend}, sendo feitas inteiramente no \textit{frontend}. Foi criado um arquivo que contém os limites de pontos de cada nível, com valores que determinam a faixa de pontuação de cada nível. Além dos limites, o arquivo também contém uma função que recebe uma pontuação e retorna qual é o nível correspondente à ela.
 
 Os títulos foram criados em um arquivo separado, que contém uma lista dos pares de níveis e títulos correspondentes e também uma função que recebe um nível e retorna o título equivalente a ele. Dessa maneira, quando os dados de um usuário são obtidos na página do perfil dele, a função de nível retorna o nível do usuário de acordo com sua pontuação, e o retorno dela usado como parâmetro da função de título. O resultado de ambas as funções é exibido na página. 
 
@@ -1157,11 +1157,11 @@ O nível e o título de um usuário podem ser vistos na Figura \ref{fig:telaPerf
     Fonte: Autoria Própria.
 \end{table}
 
-Não houveram dificuldades no desenvolvimento dessas US.
+Não ocorreram dificuldades no desenvolvimento dessas US.
 
 \section[Mudanças no banco de dados]{Mudanças no banco de dados}
 
-O banco de dados inicialmente planejado para a aplicação passou por alterações durante o desenvolvimento das funcionalidades para sua melhor adequação e aprimoramento. Essas mudanças foram mencionadas mais aprofundadamente detalhadas nas Seções das US. Desta forma, dentre os principais aprimoramentos, destacam-se a criação da tabela ``AGENDA'', destinada a armazenar os horários disponíveis de cada ``TUTOR'', e a inclusão do atributo ``notaAvaliacao'' nas entidades ``USUARIO'' e ``TUTOR''. Embora essa média pudesse ser obtida de forma derivada a partir das avaliações de aprendiz e tutor, foi feito a escolha por essa desnormalização controlada para otimizar o desempenho de leitura, visto que a nota de avaliação é exibida em diversas interfaces da aplicação.
+O banco de dados inicialmente planejado para a aplicação passou por alterações durante o desenvolvimento das funcionalidades para sua melhor adequação e aprimoramento. Essas mudanças foram mencionadas mais aprofundadamente detalhadas nas Seções das US. Desta forma, dentre os principais aprimoramentos, destacam-se a criação da tabela ``AGENDA'', destinada a armazenar os horários disponíveis de cada ``TUTOR'', e a inclusão do atributo ``notaAvaliacao'' nas entidades ``USUARIO'' e ``TUTOR''. Embora essa média pudesse ser obtida de forma derivada a partir das avaliações de aprendiz e tutor, foi feita a escolha por essa desnormalização controlada para otimizar o desempenho de leitura, visto que a nota de avaliação é exibida em diversas interfaces da aplicação.
 
 Adicionalmente, a tabela ``USUARIO'' recebeu os campos de perfil ``localizacao'', ``aniversario'' e ``sobremim'', além dos atributos estruturais demandados pelo DRF (``is\_active'', ``is\_staff'', ``is\_superuser'', ``data\_joined'' e ``last\_login''). O esquema também foi atualizado com a inclusão de ``dataPretendida'', ``recorrente'' e ``estado'' em ``SOLICITACAO'', pela reestruturação das chaves estrangeiras em ``SOLICITACAO'' e ``SESSAO'' que vinculam estas a ``AREA'' e a ``ESPECIALIDADE'', pela inclusão do campo ``lida'' em ``MENSAGEM'' e os campos de ``dataCriacao'' e chave estrangeira de ``SESSAO'' em ``AVALIACAO\_APRENDIZ'' e ``AVALIACAO\_TUTOR'' e pela expansão da experiência de gamificação, mediante a adição de ``tier'', ``secreta'' e ``pista'' em ``CONQUISTA'' e de ``dataObtido'' em ``consegue''.
 
@@ -1212,7 +1212,7 @@ Foram adotadas convenções visuais recorrentes na interface da aplicação, com
 \midrule
 
 \textbf{RNF02} & O software deve realizar a validação dos formulários, impedindo a submissão de dados inválidos e fornecendo \textit{feedback} visual imediato nos campos incorretos. &
-Os formulários foram desenvolvidos com o apoio das bibliotecas React Hook Form e Zod para validação dos campos, fornecendo \textit{feedback} de erros assim que ocorrem. Na US01, descrita na Seção \ref{sec:us01}, é apresentado um exemplo de mensagem de erro durante o preenchimento, como no caso de um e-mail em formato inválido, ilustrado pela Figura \ref{fig:loginErroEmail}. \\
+Os formulários foram desenvolvidos com o apoio das bibliotecas React Hook Form e Zod para validação dos campos, fornecendo \textit{feedback} de erros assim que ocorrem. Na US01, descrita na Seção \ref{sec:us01}, é apresentado um exemplo de mensagem de erro durante o preenchimento, como no caso de um \textit{e-mail} em formato inválido, ilustrado pela Figura \ref{fig:loginErroEmail}. \\
 \midrule
 
 \textbf{RNF03} & O software deve reutilizar os componentes já criados que se encaixem na tarefa necessária. &
@@ -1244,7 +1244,7 @@ A página do \textit{Swagger} pode ser observada na Figura \ref{fig:Swagger1}, q
 \begin{figure}[H]
     \centering
     \caption{Página do Swagger.}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/Swagger1.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/Swagger1.png}
 
 
     Fonte: Autoria própria.
@@ -1259,7 +1259,7 @@ A Figura \ref{fig:Swagger1} apresenta um \textit{endpoint} detalhado na página,
 \begin{figure}[H]
     \centering
     \caption{Detalhamento de um \textit{endpoint} na paǵina}
-    \includegraphics[width=0.65\textheight, keepaspectratio]{figuras/Swagger2.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/Swagger2.png}
 
 
     Fonte: Autoria própria.
@@ -1275,7 +1275,7 @@ Conforme a Seção \ref{sec:tcc2}, a estratégia de testes para a aplicação pr
 
 \subsection[Testes Unitários]{Testes Unitários}
 
-Para o desenvolvimento dos testes unitários foram utilizadas ferramentas nativas do DRF, como, por exemplo, ``TestCase'', ``APITestCase'' e ```TestCase''. Além destas ferramentas também foi utilizado o pacote ``TestCase'' para gerar o relatório de todos os testes executados.
+Para o desenvolvimento dos testes unitários, foram utilizadas ferramentas nativas do DRF, como, por exemplo, ``TestCase'', ``APITestCase'' e ```TestCase''. Além destas ferramentas, também foi utilizado o pacote ``TestCase'' para gerar o relatório de todos os testes executados.
 
 Os testes desenvolvidos cobriram as principais camadas da arquitetura do sistema, englobando as lógicas do modelo de banco de dados (\textit{Models}), regras de roteamento e requisições HTTP (\textit{Views} e \textit{ViewSet}), serialização de dados (\textit{Serializers}) e utilitários (\textit{Utils}).
 
@@ -1285,7 +1285,7 @@ Destaca-se que partes críticas do sistema mantiveram índices de aprovação, c
 
 As taxas de cobertura reduzidas em arquivos específicos, como certas \textit{Views} ou gerenciadores de configuração, representam trechos de código com tratamentos de exceções isoladas ou rotinas secundárias que não foram invocadas diretamente durante o ambiente simulado. Contudo, o alto percentual geral obtido (88\%) evidencia a robustez arquitetural da aplicação e garante que os fluxos principais de agendamento de sessões, gamificação (conquistas) e interação entre tutor e aprendiz funcionam conforme o planejado.
 
-O relatório de cobertura de testes pode ser observado na Tabela \ref{tab:coverageUnit}. A coluna ``Arquivo / Módulo'' identifica os arquivos analisados. A coluna ``Instruções'' representa a quantidade de instruções executáveis presentes em cada arquivo. A coluna ``Faltantes'' indica o número de instruções que não foram executadas durante os testes, evidenciando trechos do código que não foram contemplados pela execução dos cenários testados.  A coluna ``Excluídos'' corresponde às instruções desconsideradas no cálculo da cobertura, conforme os critérios de exclusão da ferramenta utilizada. Por fim, a coluna ``Cobertura (\%)'' indica o percentual de instruções executadas em relação ao total considerado na análise.
+O relatório de cobertura de testes pode ser observado na Tabela \ref{tab:coverageUnit}. A coluna ``Arquivo / Módulo'' identifica os arquivos analisados. A coluna ``Instruções'' representa a quantidade de instruções executáveis presentes em cada arquivo. A coluna ``Faltantes'' indica o número de instruções que não foram executadas durante os testes, evidenciando trechos do código que não foram contemplados pela execução dos cenários testados.  A coluna ``Excluídos'' corresponde às instruções desconsideradas no cálculo da cobertura, conforme os critérios de exclusão da ferramenta utilizada. Por fim, a coluna ``Cobertura (\%)'' indica o percentual de instruções executadas em relação ao total.
 
 \begin{landscape}
     \setlength{\oddsidemargin}{\evensidemargin}
@@ -1384,7 +1384,7 @@ O relatório de cobertura de testes pode ser observado na Tabela \ref{tab:covera
 
 \subsection[Testes de Integração]{Testes de Integração}
 
-Para a elaboração e execução dos testes de integração foi utilizada a plataforma Postman, para a construção das coleções de requisições, em conjunto com a ferramenta de linha de comando Newman, para a execução automatizada e geração do relatório.
+Para a elaboração e a execução dos testes de integração, foi utilizada a plataforma Postman, permitindo a construção das coleções de requisições, em conjunto com a ferramenta de linha de comando Newman, para a execução automatizada e geração do relatório.
 
 Os testes desenvolvidos abrangeram as principais rotas da API da aplicação, simulando fluxos práticos de interação do usuário e englobando funcionalidades de autenticação (\textit{Login}, \textit{Logout} e Redefinição de Senha), gerenciamento de cadastros (Cadastrar Usuário e Perfil Logado), além das lógicas de negócio associadas à interação na aplicação, como fluxos de Sessão e Solicitar Sessão.
 
@@ -1412,11 +1412,11 @@ Um \textit{dashboard} com os resultados da coleção dos testes pode ser observa
 
 \subsection[Testes E2E]{Testes E2E}
 
-Para realizar a automação dos testes E2E da aplicação foi utilizado o \textit{framework} Robot Framework em conjunto com a biblioteca \textbf{SeleniumLibrary} e o navegador Firefox (geckodriver). A suíte de testes E2E é composta por 11 suítes funcionais integradas, englobando 38 cenários de teste que simulam fluxos completos de navegação, cadastro, autenticação, busca com geolocalização, agendamento de tutorias, troca de mensagens e gamificação.
+Para realizar a automação dos testes E2E da aplicação, foi utilizado o \textit{framework} Robot Framework em conjunto com a biblioteca \textbf{SeleniumLibrary} e o navegador Firefox (geckodriver). A suíte de testes E2E é composta por 11 suítes funcionais integradas, englobando 38 cenários de teste que simulam fluxos completos de navegação, cadastro, autenticação, busca com geolocalização, agendamento de tutorias, troca de mensagens e gamificação.
 
 Dos 38 cenários executados, todos foram aprovados com sucesso, atingindo uma taxa de sucesso global de \textbf{100\%} com tempo total de execução de aproximadamente 22,4 minutos (1.343,9 segundos).
 
-Houveram dificuldades na realização dos testes. O Robot Framework utiliza os atributos ``id'' dos elementos HTML das páginas para permitir a seleção e interação com os mesmos. Entretanto, esses atributos estavam ausentes nas páginas, levando à refatorações para inclusão destes para prosseguimento dos testes.
+Ocorreram dificuldades na realização dos testes. O Robot Framework utiliza os atributos ``id'' dos elementos HTML das páginas para permitir a seleção e interação com os mesmos. Entretanto, esses atributos estavam ausentes nas páginas, levando à refatorações para inclusão destes para prosseguimento dos testes.
 
 O repositório com os arquivos utilizados nos testes pode se acessado através desse \textit{link}: \url{https://github.com/TutoriaWebApp/End2End}.
 
@@ -1442,7 +1442,7 @@ A Tabela \ref{tab:robotE2E} apresenta o resumo quantitativo de aprovação e tem
 01 Cadastro & Cenário: Cadastrar um novo perfil Aprendiz & \textbf{PASS} & 34.78s \\
 01 Cadastro & Cenário: Cadastrar um novo perfil Tutor & \textbf{PASS} & 48.82s \\
 02 Login & Cenário: Login com credenciais válidas & \textbf{PASS} & 27.67s \\
-02 Login & Cenário: login com email inválido & \textbf{PASS} & 27.20s \\
+02 Login & Cenário: login com \textit{e-mail} inválido & \textbf{PASS} & 27.20s \\
 02 Login & Cenário: login com senha inválida & \textbf{PASS} & 26.72s \\
 03 Meu Perfil & Cenário: Visualizar Meu Perfil & \textbf{PASS} & 33.15s \\
 03 Meu Perfil & Cenário: Alterar Senha & \textbf{PASS} & 39.82s \\
@@ -1485,15 +1485,15 @@ A Tabela \ref{tab:robotE2E} apresenta o resumo quantitativo de aprovação e tem
 \subsection{Teste de Usabilidade}
 Esta seção descreve o roteiro estruturado para a execução dos testes de usabilidade com usuários e seus resultados. O objetivo foi validar a interface, a experiência de navegação e a eficácia das funcionalidades da aplicação. Os cenários foram divididos de acordo com as jornadas dos dois principais papéis na aplicação: o aprendiz e o tutor.
 
-Para cada cenário de teste no roteiro foi descrito a ação que o usuário deveria realizar. Ao final, o usuário que realizou o teste de usabilidade preencheu um formulário demonstrando sua experiência ao utilizar a aplicação, respondendo qual foi o nível de dificuldade para a realização de ação em escala de Likert, em que 1 é muito difícil e 5 é muito fácil. Além disso, os participantes também puderam escrever suas opiniões sobre cada atividade e também sobre a experiência em geral.
+Para cada cenário de teste no roteiro, foi descrita a ação que o usuário deveria realizar. Ao final, o usuário que realizou o teste de usabilidade preencheu um formulário demonstrando sua experiência ao utilizar a aplicação, respondendo qual foi o nível de dificuldade para a realização de ação em escala de Likert, em que 1 é muito difícil e 5 é muito fácil. Além disso, os participantes também puderam escrever suas opiniões sobre cada atividade e também sobre a experiência em geral.
 
-Os testes envolveram usuários de perfis diferentes, com idades variando entre 25 a 60 anos e com graus diferentes de conforto no uso de dispositivos móveis e computadores. Foram testados tanto a versão para navegadores \textit{mobile} quanto a versão para navegadores em computador da aplicação. Vale notar que uma das usuárias que participou dos testes se encaixa relativamente bem no perfil de público-alvo para tutor da aplicação. Trata-se de uma enfermeira que, ocasionalmente, para complementar a renda, fornece aulas como professora de sua área de atuação em faculdades particulares.
+Os testes envolveram usuários de perfis diferentes, com idades variando entre 25 a 60 anos e com graus diferentes de conforto no uso de dispositivos móveis e computadores. Foram testados tanto a versão para navegadores \textit{mobile}; quanto a versão para navegadores em computador da aplicação. Vale notar que uma das usuárias que participou dos testes se encaixa relativamente bem no perfil de público-alvo para tutor da aplicação. Trata-se de uma enfermeira que, ocasionalmente, para complementar a renda, fornece aulas como professora de sua área de atuação em faculdades particulares.
 
 Os testes foram realizados no ambiente de \textit{deploy} da aplicação, cujo acesso e utilização está detalhado no Apêndice \ref{deploy}.
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Cenário 1 - Criação de Conta}:\\Acessar a página inicial da aplicação e realizar a criação de uma conta como Aprendiz, preenchendo os dados obrigatórios;
-    \item \textbf{Cenário 2 - \textit{Log In}}:\\Realizar \textit{login} na aplicação utilizando o e-mail e a senha cadastrados;
+    \item \textbf{Cenário 2 - \textit{Log In}}:\\Realizar \textit{login} na aplicação utilizando o \textit{e-mail} e a senha cadastrados;
     \item \textbf{Cenário 3 - Editar Perfil}:\\Acessar o perfil e editar as informações básicas, realizando o \textit{upload} de uma nova foto;
     \item \textbf{Cenário 4 - Buscar um tutor}:\\Navegar para página de buscar tutor, interagir com os filtros (ou não) e buscar um tutor;
     \item \textbf{Cenário 5 - Enviar mensagem}:\\Enviar uma mensagem para um tutor da lista de tutores da busca.
@@ -1559,7 +1559,7 @@ Diante dos resultados e \textit{feedbacks} recebidos, os autores realizaram melh
 \begin{figure}[H]
     \centering
     \caption{\textit{Modal} informativa sobre as páginas.} 
-    \includegraphics[width=0.65\textwidth, keepaspectratio]{figuras/modal-tour.png}
+    \includegraphics[width=0.7\textwidth, keepaspectratio]{figuras/modal-tour.png}
 
     Fonte: Autoria própria.
 
@@ -1571,6 +1571,7 @@ Diante dos resultados e \textit{feedbacks} recebidos, os autores realizaram melh
 Além disso, a \textit{modal} de solicitação de sessão agora apresenta os dias disponíveis na cor verde, devido ao participante mais velho ter tido dificuldades em distinguir quais dias estavam disponíveis e quais não possuíam horários, visto que eram exibidos de forma similar. Foi implementado uma rolagem automática da tela na página de criação de conta quando o usuário prossegue para a segunda etapa, a fim de exibir para o usuário que a etapa de tutor é opcional. Por fim, a opção ``Solicitações'' foi alterada para ``Gerenciar Solicitações'', visto que alguns participantes se confundiram e acreditaram que a solicitação de tutoria era realizada nesta página.
 
 \subsection[Análise Estática do Código]{Análise Estática do Código}
+\label{sec:analise}
 
 A análise estática trata-se da análise do código-fonte sem sua execução, permitindo detecção de erros de sintaxe, semântica e estrutura \cite{pressman2021engenharia}.
 
@@ -1620,3 +1621,8 @@ Foi utilizado a Inteligência Artificial (IA) Google Gemini para a realização 
 Outro uso foi na escolha de cores da aplicação. Com exceção de padrões de cores já utilizados amplamente na indústria, como vermelho para ícones e botões de exclusão e verde para botões de adição e criação, todas as cores que formam a identidade visual da aplicação, como o uso predominante de roxo em botões, foram usadas por sugestão da IA.
 
 Por fim, o Gemini foi amplamente utilizado para a criação de scripts SQL de inserção de dados no MySQL. Isso foi feito para se ter dados fictícios para testes e também para inserir as várias áreas de conhecimento e especialidades disponíveis na aplicação.
+
+\section{Reflexões sobre o Desenvolvimento do Trabalho}
+No decorrer do desenvolvimento, a experiência prática obtida na construção da aplicação proporcionou importantes aprendizados sobre a engenharia de requisitos e da gestão de escopo. Constatou-se que considerar trivial a funcionalidade de criação de conta, sem a devida especificação prévia de seus critérios de aceitação e validações, ocasionou refatorações e atrasos de entregas. Ao mesmo tempo, a ausência de um detalhamento inicial para a arquitetura de funcionalidades críticas e específicas, como o Sistema de Recomendação e o Sistema de Mensagens, reforçou a necessidade de investir esforço nas fases de projeto e modelagem antes de iniciar o desenvolvimento.
+
+Por fim, um dos principais aprendizados adquiridos pelos autores ao longo do desenvolvimento deste trabalho foi a importância de pesquisar bibliotecas existentes antes de implementar novas funcionalidades. Inicialmente, durante a construção dos formulários, as validações eram realizadas por meio de recursos nativos do HTML e de funcionalidades do Next.js. Entretanto, a descoberta e a utilização das bibliotecas React Hook Form e Zod possibilitaram a simplificação do processo de validação dos campos e uma considerável melhoria no desempenho da aplicação ao reduzir rerenderizações desnecessárias dos componentes. A adoção dessas bibliotecas demandou a refatoração de componentes previamente implementados, evidenciando a importância de investigar soluções existentes antes de iniciar o desenvolvimento de uma funcionalidade. Essa prática contribui para a redução de retrabalho, a otimização do tempo de desenvolvimento e o melhor aproveitamento dos recursos disponíveis no ecossistema tecnológico adotado.
