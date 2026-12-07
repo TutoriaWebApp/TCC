@@ -404,7 +404,7 @@ Não houve dificuldade alguma no desenvolvimento do \textit{frontend}.
 A estimativa inicial para o desenvolvimento da US03 era na Semana 2.
 O \textit{backend} e \textit{frontend} foram desenvolvidos neste prazo, com uma refatoração para uso do \textit{React Hook Form} e \textit{Zod} e a integração com o \textit{backend} sendo feitas posteriormente.
 
-A página de alteração de senha é uma página com rotas dinâmicas, recebendo dois parâmetros em sua URL: o UID (\textit{User ID}), que é um número identificador do registro do usuário no banco, mas transfigurado, e um \textit{token}, ambos provenientes do \textit{link} enviado por \textit{e-mail} após o pedido de recuperação de senha ser feito.
+A página de alteração de senha é uma página com rotas dinâmicas, recebendo dois parâmetros em sua URL: o \textit{User ID} (UID), que é um número identificador do registro do usuário no banco, mas transfigurado, e um \textit{token}, ambos provenientes do \textit{link} enviado por \textit{e-mail} após o pedido de recuperação de senha ser feito.
 
 Devido à forma com que rotas dinâmicas são feitas no Next.js, onde apenas são informados a quantidade e o nome dos parâmetros com compõem a URL, a página pode ser acessada colocando dois valores quaisquer na URL. Entretanto, o \textit{backend} valida o UID e o \textit{token} na requisição de alteração de senha. Caso algum deles seja inválido, é retornada uma mensagem de erro, que é exibida por uma \textit{Snackbar} na tela.
 
